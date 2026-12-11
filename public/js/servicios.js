@@ -777,7 +777,7 @@
   function mensajeCotizacion(titulo, resumen, slug) {
     const lineas = ['Hola, ConstruElectriseg. Quisiera cotizar este servicio:', '', `*${titulo}*`, resumen, ''];
     if (slug && location.protocol === 'https:') {
-      const url = new URL(`servicio/${slug}.html`, location.href);
+      const url = new URL(`servicio/${slug}`, location.href);
       url.hash = '';
       url.search = '';
       lineas.push(url.href, '');

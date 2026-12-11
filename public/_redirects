@@ -1,2 +1,6 @@
-# La portada del sitio está en Code/html/home.html
-/ /Code/html/home 302
+/Code/html/home / 301
+/Code/html/home.html / 301
+/Code/html/servicios /servicios 301
+/Code/html/servicios.html /servicios 301
+/Code/html/servicio/* /servicio/:splat 301
+/Resource/images/* /imagenes/:splat 301
