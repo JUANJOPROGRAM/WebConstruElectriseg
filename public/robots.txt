@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://construelectriseg.pages.dev/sitemap.xml

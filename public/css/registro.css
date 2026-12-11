@@ -44,3 +44,5 @@ html.has-scroll-reveal :is([data-reveal=foco],[data-reveal=sube],[data-reveal=te
 .navbar::before{content:"";position:absolute;z-index:-1;inset:0;-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);pointer-events:none}
 @media(max-width:760px){.nav-links{background:linear-gradient(160deg,rgba(52,57,62,.66),rgba(28,31,34,.76));border-color:rgba(255,255,255,.24);box-shadow:0 20px 50px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}.nav-links a{color:#fff}.nav-links a:not(.btn-contacto){border-radius:13px}.nav-links a[aria-current=page]{background:rgba(255,255,255,.13)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){@media(max-width:760px){.nav-links{background:rgb(31,34,37)}}}
+/* Celular: la nota de la foto deja libre el botón flotante de WhatsApp */
+@media(max-width:760px){.home-hero__media figcaption{right:84px}}
