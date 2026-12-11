@@ -798,6 +798,7 @@
     const lista = $('.sv-drawer__lista', dlg);
     const cuerpo = $('.sv-drawer__cuerpo', dlg);
     const cta = $('.sv-drawer__cta', dlg);
+    const enlacePagina = $('.sv-drawer__pagina', dlg);
     const mini = $('.sv-mini', dlg);
     const contenedorFotos = mini && $('.sv-mini__fotos', mini);
     const contador = mini && $('.sv-mini__contador', mini);
@@ -945,6 +946,8 @@
         cta.href = `https://wa.me/${TEL_WSP}?text=` +
           encodeURIComponent(mensajeCotizacion(titulo, resumen, tarjeta.id));
       }
+
+      if (enlacePagina && tarjeta.id) enlacePagina.href = `servicio/${tarjeta.id}.html`;
 
       if (cuerpo) cuerpo.scrollTop = 0;
       abrirDialogo(dlg);
