@@ -197,6 +197,9 @@ html.sv-sin-scroll .wsp-btn {
 
 /* Sin JS: scroll horizontal nativo */
 .sv-carrusel__viewport {
+  /* aire vertical para la tarjeta ampliada; va desde el inicio para que nada salte al arrancar el JS */
+  padding-block: 96px;
+  margin-block: -96px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
@@ -206,7 +209,7 @@ html.sv-sin-scroll .wsp-btn {
   display: flex;
   gap: var(--sv-gap);
   margin: 0;
-  padding: 0 0 6px;
+  padding: 0;
   list-style: none;
 }
 
@@ -218,9 +221,6 @@ html.sv-sin-scroll .wsp-btn {
 
 /* Con JS: pista desplazada por transform */
 .sv-carrusel.is-ready .sv-carrusel__viewport {
-  /* aire vertical para que la tarjeta ampliada no se corte; el margen negativo no mueve el layout */
-  padding-block: 96px;
-  margin-block: -96px;
   overflow: clip;
   overflow-clip-margin: 16px;   /* la sombra lateral respira sin asomar la tarjeta vecina */
   pointer-events: none;                  /* ese aire no debe tapar el título ni los puntos */
@@ -231,7 +231,6 @@ html.sv-sin-scroll .wsp-btn {
 
 .sv-carrusel.is-ready .sv-carrusel__track {
   pointer-events: auto;
-  padding-bottom: 0;
   transition: transform 900ms var(--ease-in-out);
   will-change: transform;
 }
@@ -415,7 +414,8 @@ html.sv-sin-scroll .wsp-btn {
 
 /* Controles: puntos de progreso + pausa */
 .sv-controles {
-  display: none;
+  display: flex;
+  visibility: hidden;   /* guarda su sitio hasta que arranca el carrusel */
   align-items: center;
   justify-content: center;
   gap: 14px;
@@ -427,7 +427,7 @@ html.sv-sin-scroll .wsp-btn {
 }
 
 .sv-carrusel.is-ready .sv-controles {
-  display: flex;
+  visibility: visible;
 }
 
 /* Puntos y pausa por encima de la sombra de la tarjeta ampliada */
