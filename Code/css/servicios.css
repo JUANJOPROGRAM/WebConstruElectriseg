@@ -1228,6 +1228,11 @@ html.sv-sin-scroll .wsp-btn {
   .sv-flecha {
     top: 32%;
   }
+
+  /* El botón flotante de WhatsApp ocupa la esquina derecha: la pausa pasa a la izquierda de los puntos. */
+  .sv-pausa {
+    order: -1;
+  }
 }
 
 /* Enlaces directos: la navbar fija no debe tapar la tarjeta */

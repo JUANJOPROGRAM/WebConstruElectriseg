@@ -1,7 +1,9 @@
 // Arma la versión pública del sitio con direcciones limpias: / , /servicios , /servicio/...
 // Uso: node herramientas/produccion.mjs <carpeta-de-salida>   (la rama produccion la publica Cloudflare)
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+
+const DOMINIO = 'https://construelectriseg.pages.dev';
 
 const salida = process.argv[2];
 if (!salida) throw new Error('Falta la carpeta de salida');
@@ -29,7 +31,11 @@ for (const d of ['css', 'js']) {
     copiar(`Code/${d}/${f}`, `${d}/${f}`, t => enlaces(t).replace('servicio/${slug}.html', 'servicio/${slug}'));
   }
 }
-cpSync('Resource/images', join(pub, 'imagenes'), { recursive: true });
+// Los JPEG que ya tienen un .webp hermano se quedan en el repositorio y no se publican
+cpSync('Resource/images', join(pub, 'imagenes'), {
+  recursive: true,
+  filter: origen => !/\.jpe?g$/i.test(origen) || !existsSync(origen.replace(/\.jpe?g$/i, '.webp')),
+});
 cpSync('assets/fonts', join(pub, 'fuentes'), { recursive: true });
 
 // Direcciones antiguas: siguen funcionando, pero llevan a las nuevas
@@ -39,4 +45,29 @@ writeFileSync(join(pub, '_redirects'), `/Code/html/home / 301
 /Code/html/servicios.html /servicios 301
 /Code/html/servicio/* /servicio/:splat 301
 /Resource/images/* /imagenes/:splat 301
+`);
+
+writeFileSync(join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${DOMINIO}/</loc></url>
+  <url><loc>${DOMINIO}/servicios</loc></url>
+</urlset>
+`);
+writeFileSync(join(pub, 'robots.txt'), `User-agent: *
+Allow: /
+
+Sitemap: ${DOMINIO}/sitemap.xml
+`);
+
+writeFileSync(join(pub, '_headers'), `/*
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/imagenes/*
+  Cache-Control: public, max-age=604800
+
+/fuentes/*
+  Cache-Control: public, max-age=604800
 `);
