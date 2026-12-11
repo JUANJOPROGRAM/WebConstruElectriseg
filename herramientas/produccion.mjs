@@ -17,14 +17,17 @@ const enlaces = texto => texto
   .replace(/(?:\.\.\/)+assets\/fonts\//g, '/fuentes/')
   .replace(/(?:\.\.\/)+(css|js)\//g, '/$1/')
   .replace(/(["'=])(?:\.\.\/)?home\.html/g, '$1/')
-  .replace(/(["'=])(?:\.\.\/)?servicios\.html/g, '$1/servicios');
+  .replace(/(["'=])(?:\.\.\/)?servicios\.html/g, '$1/servicios')
+  .replace(/(["'=])servicio\/([a-z0-9-]+)\.html/g, '$1/servicio/$2');
+// Enlaces entre páginas hermanas dentro de servicio/: href="otro-servicio.html" -> /servicio/otro-servicio
+const hermanas = texto => enlaces(texto).replace(/(["'=])([a-z0-9-]+)\.html(?=["'#?])/g, '$1/servicio/$2');
 const copiar = (origen, destino, cambio = enlaces) =>
   writeFileSync(join(pub, destino), cambio(readFileSync(origen, 'utf8')));
 
 copiar('Code/html/home.html', 'index.html');
 copiar('Code/html/servicios.html', 'servicios.html');
 copiar('Code/html/404.html', '404.html');
-for (const f of readdirSync('Code/html/servicio')) copiar(`Code/html/servicio/${f}`, `servicio/${f}`);
+for (const f of readdirSync('Code/html/servicio')) copiar(`Code/html/servicio/${f}`, `servicio/${f}`, hermanas);
 for (const d of ['css', 'js']) {
   mkdirSync(join(pub, d));
   for (const f of readdirSync(`Code/${d}`)) {
@@ -47,10 +50,11 @@ writeFileSync(join(pub, '_redirects'), `/Code/html/home / 301
 /Resource/images/* /imagenes/:splat 301
 `);
 
+const urls = [`${DOMINIO}/`, `${DOMINIO}/servicios`, ...readdirSync('Code/html/servicio')
+  .filter(f => f.endsWith('.html')).sort().map(f => `${DOMINIO}/servicio/${f.replace(/\.html$/, '')}`)];
 writeFileSync(join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${DOMINIO}/</loc></url>
-  <url><loc>${DOMINIO}/servicios</loc></url>
+${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync(join(pub, 'robots.txt'), `User-agent: *

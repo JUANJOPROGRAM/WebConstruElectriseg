@@ -1,0 +1,87 @@
+[
+  {
+    "slug": "redes-electricas",
+    "titulo": "Redes eléctricas de baja y media tensión en Cajamarca",
+    "corto": "Redes de distribución eléctrica",
+    "descripcion": "Redes de distribución en baja y media tensión en Cajamarca: postes, alumbrado público, acometidas y mantenimiento. Pide tu cotización por WhatsApp.",
+    "entrada": "Instalamos y mantenemos las redes que llevan la energía hasta tu predio: desde el montaje de postes y alumbrado hasta la acometida y el tablero que protege tu instalación.",
+    "alcances": ["Instalación de redes de distribución en baja y media tensión", "Montaje de postes, luminarias LED y sistemas de alumbrado público", "Instalación y mantenimiento de acometidas eléctricas", "Instalación de tableros eléctricos, interruptores y protecciones", "Mantenimiento preventivo y correctivo de redes eléctricas", "Ejecución de proyectos eléctricos integrales"],
+    "secciones": [
+      {"h2": "Cuándo necesitas este servicio", "parrafos": ["Este trabajo suele hacer falta cuando un terreno, un local o una planta todavía no tiene suministro, cuando la carga ha crecido y la red actual ya no alcanza, o cuando las instalaciones muestran desgaste."], "lista": ["Vas a conectar una vivienda, un negocio o un predio nuevo.", "Necesitas iluminar una calle, un patio o un acceso.", "Agregaste equipos y las protecciones se disparan con frecuencia.", "Hay postes, cables o luminarias deteriorados."]},
+      {"h2": "Baja y media tensión: cuál te corresponde", "parrafos": ["La baja tensión es la que usan directamente viviendas, oficinas y la mayoría de negocios. La media tensión transporta la energía a mayor distancia y alimenta instalaciones con cargas grandes; para usarla hace falta un transformador que la reduzca.", "Si no sabes cuál tienes, no hace falta que lo averigües: envíanos una foto del medidor o del poste más cercano y lo revisamos contigo."]}
+    ],
+    "cotizar": ["El lugar donde se hará el trabajo.", "Si es una instalación nueva, una ampliación o una reparación.", "Los equipos o la carga que quieres alimentar, si los conoces.", "Fotos del medidor, del poste o del tablero actual."],
+    "relacionados": ["mantenimiento-tableros", "tableros-automatizacion"]
+  },
+  {
+    "slug": "mantenimiento-tableros",
+    "titulo": "Mantenimiento de tableros eléctricos en Cajamarca",
+    "corto": "Mantenimiento de tableros eléctricos",
+    "descripcion": "Mantenimiento de tableros eléctricos, subestaciones, transformadores, motores y luminarias industriales en Cajamarca. Cotiza por WhatsApp.",
+    "entrada": "Revisamos, reparamos y mantenemos los equipos eléctricos de tu empresa: tableros, subestaciones, transformadores, grupos electrógenos, motores y luminarias.",
+    "alcances": ["Sistemas de iluminación interior y exterior de plantas industriales", "Mantenimiento y reparación de luminarias industriales", "Instalación y mantenimiento de tableros eléctricos, subestaciones, transformadores y grupos electrógenos", "Montaje, reparación y mantenimiento de motores eléctricos", "Automatización de maquinarias y procesos industriales"],
+    "secciones": [
+      {"h2": "Señales de que tu tablero necesita revisión", "parrafos": ["Un tablero eléctrico suele avisar antes de fallar. Si notas alguna de estas señales, conviene revisarlo antes de que detenga tu trabajo."], "lista": ["Las llaves se disparan sin motivo aparente.", "El tablero se calienta, zumba o huele a quemado.", "Hay cables sueltos, óxido, polvo o humedad en el interior.", "Las luces parpadean o un motor arranca con dificultad."], "nota": "Si hay olor a quemado o chispas, corta la energía solo si puedes hacerlo sin riesgo, no abras el tablero y pide ayuda."},
+      {"h2": "Preventivo o correctivo", "parrafos": ["El mantenimiento preventivo se programa mientras todo funciona, para encontrar desgaste y conexiones flojas a tiempo. El correctivo se hace cuando el equipo ya falló y hay que devolverlo al servicio.", "Programar las revisiones te permite elegir cuándo parar, en lugar de que lo decida una avería."]}
+    ],
+    "cotizar": ["Qué equipo necesita atención: tablero, motor, transformador, grupo electrógeno o luminarias.", "Qué falla presenta y desde cuándo.", "Si el equipo está detenido o sigue funcionando.", "Una foto de la placa de datos o del equipo por fuera."],
+    "relacionados": ["tableros-automatizacion", "redes-electricas"]
+  },
+  {
+    "slug": "tableros-automatizacion",
+    "titulo": "Tableros de control y automatización en Cajamarca",
+    "corto": "Tableros de control y automatización",
+    "descripcion": "Diseño, cableado y puesta en marcha de tableros de control y automatización de procesos industriales en Cajamarca. Cotiza por WhatsApp.",
+    "entrada": "Diseñamos, cableamos y ponemos en marcha tableros de control para que tus máquinas y procesos trabajen de forma automática y ordenada.",
+    "alcances": ["Diseño e instalación de tableros eléctricos", "Cableado, montaje y puesta en marcha", "Automatización y control industrial", "Mantenimiento y soporte técnico"],
+    "secciones": [
+      {"h2": "Para qué sirve automatizar", "parrafos": ["Un tablero de control reúne en un solo lugar el arranque, la parada y la protección de tus equipos. Con automatización, además, el proceso responde por sí mismo a un nivel, una temperatura o un horario, sin que alguien tenga que vigilarlo todo el tiempo."], "lista": ["Encender y apagar bombas, motores o ventiladores según lo que necesite el proceso.", "Arrancar varias máquinas en el orden correcto.", "Proteger los equipos ante sobrecargas.", "Ver de un vistazo qué está funcionando y qué está detenido."]},
+      {"h2": "Del diseño a la puesta en marcha", "parrafos": ["Primero se define qué debe hacer el tablero y qué equipos va a controlar. Con eso se diseña, se arma y se cablea. Al final se prueba con las máquinas reales y se corrige lo necesario antes de dejarlo en funcionamiento.", "También damos mantenimiento y soporte a tableros que ya están instalados."]}
+    ],
+    "cotizar": ["Qué máquina o proceso quieres controlar.", "Cuántos motores o equipos son y su potencia, si la conoces.", "Qué te gustaría que hiciera de forma automática.", "Fotos del equipo y del tablero actual, si ya hay uno."],
+    "relacionados": ["mantenimiento-tableros", "redes-electricas"]
+  },
+  {
+    "slug": "acondicionamiento-oficinas",
+    "titulo": "Acondicionamiento de oficinas en Cajamarca",
+    "corto": "Acondicionamiento de oficinas",
+    "descripcion": "Acondicionamiento y remodelación de oficinas en Cajamarca: instalaciones eléctricas, iluminación LED, mobiliario y divisiones de vidrio. Cotiza.",
+    "entrada": "Preparamos tu oficina para trabajar: instalaciones eléctricas, iluminación, mobiliario, divisiones y acabados, coordinados en un mismo proyecto.",
+    "alcances": ["Instalaciones eléctricas", "Mobiliario y estaciones de trabajo", "Iluminación LED", "Recepción y acabados decorativos", "Divisiones de vidrio", "Remodelaciones de oficinas"],
+    "secciones": [
+      {"h2": "Cuándo conviene acondicionar tu oficina", "parrafos": ["Puede ser un local que acabas de alquilar o un espacio que se quedó pequeño. En ambos casos conviene decidir la distribución antes de empezar, porque de ella dependen los tomacorrientes, las luces y las divisiones."], "lista": ["Vas a abrir una oficina y el local está vacío.", "Tu equipo creció y faltan puestos de trabajo.", "Quieres separar ambientes sin perder luz natural.", "Las instalaciones o la iluminación son antiguas."]},
+      {"h2": "La ventaja de resolver todo junto", "parrafos": ["Cuando la parte eléctrica se planifica junto con el mobiliario, los tomacorrientes quedan donde está cada escritorio y se evitan extensiones por el suelo.", "Las divisiones de vidrio separan ambientes y dejan pasar la luz. La iluminación LED consume menos que la tradicional y ayuda a trabajar con comodidad."]}
+    ],
+    "cotizar": ["El área aproximada del local o un plano, si lo tienes.", "Cuántas personas trabajarán ahí.", "Qué ambientes necesitas: recepción, reuniones, oficinas cerradas.", "Fotos del espacio tal como está hoy."],
+    "relacionados": ["redes-electricas", "camaras-videovigilancia"]
+  },
+  {
+    "slug": "camaras-videovigilancia",
+    "titulo": "Cámaras de videovigilancia en Cajamarca",
+    "corto": "Cámaras de videovigilancia",
+    "descripcion": "Instalación y mantenimiento de cámaras de videovigilancia en Cajamarca para hogares, negocios y oficinas. Pide tu cotización por WhatsApp.",
+    "entrada": "Instalamos y mantenemos cámaras de seguridad para tu hogar, negocio u oficina, y revisamos los sistemas que ya tienes y dejaron de funcionar bien.",
+    "alcances": ["Sistemas de seguridad para tu hogar, negocio u oficina", "Revisión de cámaras de videovigilancia y equipos de seguridad", "Verificación de conexiones", "Pruebas de funcionamiento"],
+    "secciones": [
+      {"h2": "Qué conviene decidir antes de instalar", "parrafos": ["El número de cámaras depende de lo que quieras vigilar, no del tamaño del local. Estas preguntas ayudan a elegir bien."], "lista": ["¿Qué zonas importan más: la puerta, la caja, el almacén, la cochera?", "¿Las cámaras irán dentro o expuestas a la lluvia?", "¿Necesitas ver de noche?", "¿Cuántos días quieres guardar las grabaciones?", "¿Quieres mirarlas desde el celular?"]},
+      {"h2": "Si ya tienes cámaras y fallan", "parrafos": ["Una cámara sin imagen no siempre está dañada. Muchas veces el problema está en un conector, en la fuente de energía o en el equipo que graba.", "Revisamos las cámaras, verificamos las conexiones y hacemos pruebas de funcionamiento para saber qué se puede recuperar y qué conviene cambiar."]}
+    ],
+    "cotizar": ["Si es para un hogar, un negocio o una oficina.", "Cuántas zonas quieres vigilar.", "Si ya tienes cámaras instaladas y qué falla presentan.", "Fotos de los lugares donde irían."],
+    "relacionados": ["acondicionamiento-oficinas", "observaciones-indeci"]
+  },
+  {
+    "slug": "observaciones-indeci",
+    "titulo": "Levantamiento de observaciones INDECI en Cajamarca",
+    "corto": "Levantamiento de observaciones INDECI",
+    "descripcion": "Levantamiento de observaciones técnicas de INDECI en Cajamarca: pozo a tierra, mantenimiento y apoyo con la licencia de funcionamiento. Cotiza.",
+    "entrada": "Si en la inspección de seguridad de tu local te dejaron observaciones, te ayudamos con los trabajos técnicos para corregirlas y con los documentos de la licencia de funcionamiento.",
+    "alcances": ["Apoyo en trámite documentario para licencia de funcionamiento para negocios", "Ejecución de pozo a tierra", "Mantenimiento y certificación industrial"],
+    "secciones": [
+      {"h2": "Qué es levantar una observación", "parrafos": ["En la inspección técnica de seguridad en edificaciones (ITSE) se revisa si un local es seguro para quienes trabajan en él o lo visitan. Cuando algo no cumple, queda anotado como observación. Levantarla significa corregir el problema y demostrar que ya está resuelto.", "Nosotros nos ocupamos de la parte técnica. La decisión final siempre corresponde a la autoridad que inspecciona."]},
+      {"h2": "Qué hacer si ya tienes observaciones", "parrafos": ["Lo más importante es no dejar pasar el plazo que figura en tu documento."], "lista": ["Busca el acta o informe y fíjate en la fecha límite.", "Envíanos una foto de las páginas con las observaciones.", "Revisamos cuáles podemos resolver y te preparamos una cotización.", "Se hacen los trabajos y se reúnen las evidencias para presentarlas."]},
+      {"h2": "Para qué sirve el pozo a tierra", "parrafos": ["El pozo a tierra da un camino seguro a la corriente cuando hay una falla. Ayuda a proteger a las personas de una descarga y a los equipos de daños. Con el tiempo pierde eficacia, por eso necesita mantenimiento."]}
+    ],
+    "cotizar": ["Una foto del acta o informe con las observaciones.", "La fecha límite para presentar la corrección.", "Qué tipo de negocio es y el área aproximada.", "Fotos de los puntos observados."],
+    "relacionados": ["mantenimiento-tableros", "camaras-videovigilancia"]
+  }
+]
