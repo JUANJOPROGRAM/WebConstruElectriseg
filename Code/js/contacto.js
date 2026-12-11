@@ -12,9 +12,31 @@ function mostrarNotificacion(mensaje, tipo) {
     toast.setAttribute('role', tipo === 'success' ? 'status' : 'alert');
     toast.setAttribute('aria-atomic', 'true');
     
-    // Agregamos un icono dependiendo del tipo y el mensaje
-    const icono = tipo === 'success' ? '✅' : '❌';
-    toast.innerHTML = `<span>${icono}</span> <span>${mensaje}</span>`;
+    // Agregamos un icono SVG dependiendo del tipo y el mensaje
+    const ns = 'http://www.w3.org/2000/svg';
+    const icono = document.createElementNS(ns, 'svg');
+    icono.setAttribute('viewBox', '0 0 24 24');
+    icono.setAttribute('width', '1.2em');
+    icono.setAttribute('height', '1.2em');
+    icono.setAttribute('fill', 'none');
+    icono.setAttribute('stroke', 'currentColor');
+    icono.setAttribute('stroke-width', '1.8');
+    icono.setAttribute('stroke-linecap', 'round');
+    icono.setAttribute('stroke-linejoin', 'round');
+    icono.setAttribute('aria-hidden', 'true');
+    icono.setAttribute('focusable', 'false');
+    const trazo = document.createElementNS(ns, 'path');
+    trazo.setAttribute('d', tipo === 'success'
+        ? 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l2.7 2.7L16 9.5'
+        : 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9l6 6M15 9l-6 6');
+    icono.appendChild(trazo);
+
+    const spanIcono = document.createElement('span');
+    spanIcono.style.display = 'inline-flex';
+    spanIcono.appendChild(icono);
+    const spanMensaje = document.createElement('span');
+    spanMensaje.textContent = mensaje;
+    toast.append(spanIcono, ' ', spanMensaje);
 
     // 2. Lo agregamos al cuerpo de la página
     document.body.appendChild(toast);

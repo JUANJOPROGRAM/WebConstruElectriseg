@@ -1120,3 +1120,14 @@ html.sv-sin-scroll .wsp-btn {
     top: 32%;
   }
 }
+
+/* Enlaces directos: la navbar fija no debe tapar la tarjeta */
+.sv-card {
+  scroll-margin-top: 108px;
+}
+
+@media (max-width: 760px) {
+  .sv-card {
+    scroll-margin-top: 86px;
+  }
+}

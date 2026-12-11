@@ -456,7 +456,7 @@
   function iniciarCatalogo() {
     const grilla = $('#sv-grid');
     const botones = $$('.sv-filtro');
-    if (!grilla || !botones.length) return;
+    if (!grilla || !botones.length) return null;
     const tarjetas = $$('.sv-card', grilla);
     const estado = $('#sv-estado');
     let filtroActual = 'todos';
@@ -496,7 +496,7 @@
       return a;
     }
 
-    function filtrar(clave) {
+    function filtrar(clave, inmediato) {
       if (clave === filtroActual) return;
       // Cierra limpiamente la transición anterior si seguía a medias
       if (fase && !fase.aplicado) aplicarDom(fase);
@@ -517,7 +517,7 @@
 
       fase = { salen, entran, aplicado: false };
 
-      if (movimientoReducido.matches || typeof grilla.animate !== 'function') {
+      if (movimientoReducido.matches || inmediato || typeof grilla.animate !== 'function') {
         aplicarDom(fase);
         fase = null;
         return;
@@ -557,6 +557,20 @@
 
     botones.forEach(b => b.addEventListener('click', () => filtrar(b.dataset.filtro)));
     if (estado) estado.textContent = `${tarjetas.length} servicios`;
+    return { filtrar };
+  }
+
+  // Mensaje de WhatsApp: incluye el enlace a la página para compartir (solo con https)
+  function mensajeCotizacion(titulo, resumen, slug) {
+    const lineas = ['Hola, ConstruElectriseg. Quisiera cotizar este servicio:', '', `*${titulo}*`, resumen, ''];
+    if (slug && location.protocol === 'https:') {
+      const url = new URL(`servicio/${slug}.html`, location.href);
+      url.hash = '';
+      url.search = '';
+      lineas.push(url.href, '');
+    }
+    lineas.push('Nombre:', 'Ciudad o distrito:', 'Detalle de lo que necesito:');
+    return lineas.join('\n');
   }
 
   // =========================================================================
@@ -565,7 +579,7 @@
   function iniciarPanel() {
     const dlg = $('.sv-drawer');
     const acciones = $$('.sv-card__accion');
-    if (!dlg || !acciones.length) return;
+    if (!dlg || !acciones.length) return null;
     const elCat = $('.sv-drawer__cat', dlg);
     const elTitulo = $('.sv-drawer__titulo', dlg);
     const lista = $('.sv-drawer__lista', dlg);
@@ -576,6 +590,7 @@
     const contador = mini && $('.sv-mini__contador', mini);
     const flechas = mini ? $$('.sv-mini__flecha', mini) : [];
     let disparador = null;
+    let porEnlace = false;   // abierto desde un enlace directo (#slug)
     let limpiarMini = () => {};
 
     // Mini carrusel: fundido cruzado; solo se crean la foto actual y la siguiente
@@ -670,9 +685,10 @@
       programar();
     }
 
-    function abrir(tarjeta, boton) {
+    function abrir(tarjeta, boton, desdeEnlace) {
       if (dlg.open || dlg._cierre) return;
       disparador = boton;
+      porEnlace = !!desdeEnlace;
       const titulo = tarjeta.dataset.servicio || ($('.sv-card__title', tarjeta) || {}).textContent || '';
       const categoria = ($('.sv-badge', tarjeta) || {}).textContent || '';
       const detalle = $('.sv-card__detalle', tarjeta);
@@ -698,8 +714,9 @@
       }], titulo);
 
       if (cta) {
+        const resumen = (($('.sv-card__text', tarjeta) || {}).textContent || '').trim();
         cta.href = `https://wa.me/${TEL_WSP}?text=` +
-          encodeURIComponent(`Hola, quisiera cotizar el servicio: ${titulo}.`);
+          encodeURIComponent(mensajeCotizacion(titulo, resumen, tarjeta.id));
       }
 
       if (cuerpo) cuerpo.scrollTop = 0;
@@ -723,12 +740,37 @@
     alCerrar(dlg, () => {
       limpiarMini();
       if (disparador) disparador.focus({ preventScroll: true });
+      // Evita que recargar vuelva a abrir el panel
+      if (porEnlace) {
+        porEnlace = false;
+        history.replaceState(null, '', location.pathname + location.search);
+      }
     });
+
+    return { abrir };
   }
 
   // --- Arranque -----------------------------------------------------------
   lightbox = iniciarLightbox();
   carrusel = iniciarCarrusel();
-  iniciarCatalogo();
-  iniciarPanel();
+  const catalogo = iniciarCatalogo();
+  const panel = iniciarPanel();
+
+  // =========================================================================
+  // 5. Enlace directo: servicios.html#slug abre el panel de esa tarjeta
+  // =========================================================================
+  function abrirDesdeHash() {
+    if (!panel) return;
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+    if (!id) return;
+    const tarjeta = document.getElementById(id);
+    if (!tarjeta || !tarjeta.classList.contains('sv-card')) return;
+    if (tarjeta.hidden && catalogo) catalogo.filtrar('todos', true);
+    tarjeta.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const boton = $('.sv-card__accion', tarjeta);
+    if (boton) panel.abrir(tarjeta, boton, true);
+  }
+  window.addEventListener('hashchange', abrirDesdeHash);
+  abrirDesdeHash();
 })();
