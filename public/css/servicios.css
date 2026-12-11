@@ -1345,21 +1345,29 @@ img.sv-img-fallo {
 
 /* --------------------------------------------------------------------------
    9. Páginas de cada servicio (servicio/{slug}.html, prefijo sv-p-)
-   Hero partido de Home (.home-hero de registro.css) y secciones sobre papel continuo.
+   Portada propia (titular, banda panorámica y hoja de contactos) y secciones sobre papel continuo.
    -------------------------------------------------------------------------- */
 .sv-p .nav-links a[aria-current="true"] {
   color: #fff;
 }
 
-/* Hero */
-.sv-p-hero .home-hero__copy {
+/* Portada: migas y etiqueta arriba, titular a 8 columnas con la entrada y el botón a su lado,
+   y la foto en banda panorámica con una hoja de contactos superpuesta */
+.sv-p-hero {
+  padding: calc(76px + clamp(18px, 2.2vw, 30px)) 0 clamp(20px, 3vw, 40px);
+}
+
+.sv-p-hero__top {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: clamp(24px, 3.2vw, 44px);
 }
 
 .sv-p-hero .sv-breadcrumb ol {
-  margin: 0 0 22px;
+  margin: 0;
   color: var(--ink-soft);
 }
 
@@ -1381,14 +1389,20 @@ img.sv-img-fallo {
 }
 
 .sv-p-hero .sv-badge {
-  margin-bottom: 20px;
   font-size: .84rem;
 }
 
+.sv-p-hero__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px var(--gutter);
+  align-items: end;
+}
+
 .sv-p-hero h1 {
-  max-width: 17ch;
-  margin: 0 0 22px;
-  font-size: clamp(2.4rem, 3.9vw, 3.7rem);
+  grid-column: 1 / span 8;
+  margin: 0;
+  font-size: clamp(2.4rem, 4.7vw, 4.6rem);
   font-weight: 750;
   letter-spacing: -.04em;
   line-height: 1.04;
@@ -1396,22 +1410,114 @@ img.sv-img-fallo {
   text-wrap: balance;
 }
 
-.sv-p-hero .home-hero__copy > p {
-  max-width: 54ch;
-  color: var(--ink);
+.sv-p-hero__lado {
+  grid-column: 9 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding-bottom: 6px;
 }
 
-.sv-p-hero .home-hero__media img {
-  object-position: var(--foco, center);
+.sv-p-hero__lado > p {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.6;
 }
 
 .sv-p-cta .sv-icon {
   font-size: 1.3rem;
 }
 
-/* Entrada de los dos elementos previos al titular, con el escalonado de Home */
-.sv-p-hero .home-hero__copy > :is(.sv-breadcrumb, .sv-badge) {
-  animation: hero-text-rise .55s var(--ease-out) 0ms both;
+.sv-p-hero__foto {
+  position: relative;
+  margin-top: clamp(26px, 3.2vw, 44px);
+  margin-bottom: 38px;
+}
+
+.sv-p-hero__banda {
+  margin: 0;
+  aspect-ratio: 21 / 8;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: #dde2e6;
+}
+
+.sv-p-hero__banda img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--foco, center);
+}
+
+.sv-p-hero__hoja {
+  position: absolute;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: -34px;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-p-hero__hoja a {
+  display: block;
+  width: clamp(92px, 9.5vw, 136px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 14px;
+  background: #dde2e6;
+  box-shadow: 0 12px 26px rgba(18, 26, 34, .22);
+}
+
+.sv-p-hero__hoja img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--foco, center);
+  transition: transform .45s var(--ease-out);
+}
+
+.sv-p-hero__hoja a:hover img {
+  transform: scale(1.08);
+}
+
+/* Entrada al cargar: escalonado del texto y luego la foto se revela de abajo hacia arriba */
+.sv-p-hero__top > * {
+  animation: hero-text-rise .55s var(--ease-out) 0ms backwards;
+}
+
+.sv-p-hero h1 {
+  animation: hero-text-rise .55s var(--ease-out) 80ms backwards;
+}
+
+.sv-p-hero__lado > p {
+  animation: hero-text-rise .55s var(--ease-out) 180ms backwards;
+}
+
+.sv-p-hero__lado > .sv-p-cta {
+  animation: hero-text-rise .55s var(--ease-out) 280ms backwards;
+}
+
+.sv-p-hero__banda {
+  animation: sv-p-revela .7s var(--ease-out) 460ms backwards;
+}
+
+.sv-p-hero__hoja {
+  animation: hero-text-rise .55s var(--ease-out) 900ms backwards;
+}
+
+@keyframes sv-p-revela {
+  from {
+    clip-path: inset(100% 0 0 0 round var(--r-xl));
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round var(--r-xl));
+  }
 }
 
 /* Secciones: papel continuo, sin bandas alternas */
@@ -1625,15 +1731,54 @@ img.sv-img-fallo {
   margin-top: 32px;
 }
 
+/* Botón verde de WhatsApp: el de la portada, el de la banda y la pastilla que viaja entre ambos */
 .btn-primary.sv-p-cta--wsp {
   background: var(--green);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
+  box-shadow: 0 12px 28px rgba(8, 32, 19, .22);
   color: #07391d;
 }
 
 .btn-primary.sv-p-cta--wsp:hover {
   background: #4be382;
-  box-shadow: 0 16px 34px rgba(0, 0, 0, .36);
+  box-shadow: 0 16px 34px rgba(8, 32, 19, .28);
+}
+
+.sv-p-seccion--oscura .btn-primary.sv-p-cta--wsp {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
+}
+
+/* Pastilla flotante (cotizar-flotante.js): se crea solo con JavaScript */
+.sv-p-flota {
+  position: fixed;
+  z-index: 900;
+  inset: auto 0 calc(20px + env(safe-area-inset-bottom)) 0;
+  width: fit-content;
+  margin-inline: auto;
+  transform-origin: 0 0;
+  visibility: hidden;
+  opacity: 0;
+  box-shadow: 0 14px 32px rgba(8, 32, 19, .3);
+  transition: opacity .18s ease, visibility 0s .18s;
+}
+
+.sv-p-flota.is-on {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.btn-primary.sv-p-flota:hover {
+  box-shadow: 0 18px 38px rgba(8, 32, 19, .34);
+}
+
+/* Mientras la pastilla ocupa el sitio de un botón real, este se oculta para no verlo doble */
+.sv-p-cta.is-viaje {
+  opacity: 0;
+}
+
+/* Hueco al final para que la pastilla no tape el pie */
+.sv-p.tiene-flota .footer-bottom {
+  padding-bottom: calc(86px + env(safe-area-inset-bottom));
 }
 
 .sv-p-enlace {
@@ -1728,6 +1873,11 @@ img.sv-img-fallo {
   outline-color: #fff;
 }
 
+.sv-p-flota:focus-visible {
+  outline: 3px solid var(--blue-dark);
+  outline-offset: 3px;
+}
+
 @media (max-width: 1100px) {
   .sv-p-otros {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1754,13 +1904,63 @@ img.sv-img-fallo {
     background: rgba(255, 255, 255, .13);
   }
 
-  .sv-p-hero h1 {
-    max-width: none;
-    font-size: clamp(2rem, 8.6vw, 2.8rem);
+  .sv-p-hero {
+    padding-top: calc(76px + 18px);
   }
 
-  .sv-p-hero .sv-p-cta {
-    align-self: stretch;
+  .sv-p-hero__top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sv-p-hero .sv-breadcrumb li:last-child {
+    flex-basis: 100%;
+  }
+
+  .sv-p-hero .sv-breadcrumb li:last-child::before {
+    content: none;
+  }
+
+  .sv-p-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .sv-p-hero h1,
+  .sv-p-hero__lado {
+    grid-column: 1 / -1;
+  }
+
+  .sv-p-hero h1 {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+
+  .sv-p-hero__lado {
+    gap: 16px;
+    padding-bottom: 0;
+  }
+
+  .sv-p-hero__foto {
+    margin-top: 26px;
+    margin-bottom: 0;
+  }
+
+  .sv-p-hero__banda {
+    aspect-ratio: 4 / 3;
+  }
+
+  .sv-p-hero__hoja {
+    position: static;
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .sv-p-hero__hoja a {
+    width: clamp(84px, 26vw, 120px);
+    border-width: 3px;
+    border-radius: 12px;
   }
 
   .sv-p-check,
@@ -1771,11 +1971,6 @@ img.sv-img-fallo {
 
   .sv-p-otros > li:last-child {
     grid-column: auto;
-  }
-
-  .sv-p-acciones .sv-p-cta {
-    align-self: stretch;
-    flex: 1 1 100%;
   }
 
   .sv-p-mosaico {
@@ -1791,9 +1986,25 @@ img.sv-img-fallo {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sv-p-hero .home-hero__copy > *,
-  .sv-p-hero .home-hero__media img {
+  .sv-p-hero__top > *,
+  .sv-p-hero h1,
+  .sv-p-hero__lado > *,
+  .sv-p-hero__banda,
+  .sv-p-hero__hoja {
     animation: none;
+  }
+
+  .sv-p-hero__hoja img,
+  .sv-p-flota {
+    transition: none;
+  }
+
+  .sv-p-flota.is-on {
+    transition: opacity .15s linear;
+  }
+
+  .sv-p-hero__hoja a:hover img {
+    transform: none;
   }
 
   .sv-p-mosaico li,
