@@ -29,8 +29,11 @@ function tarjeta(slug) {
   const fotos = [...bloque.matchAll(/<li data-src="[^"]*"[^>]*><\/li>/g)].map(([li]) => ({
     src: ruta(attr(li, 'data-src')), w: attr(li, 'data-w'), h: attr(li, 'data-h'), foco: attr(li, 'data-foco'),
   }));
+  const et = bloque.match(/<span class="sv-badge"><svg[^>]*><use href="#([^"]+)"\/><\/svg>([^<]+)<\/span>/);
+  if (!et) throw new Error(`Tarjeta sin etiqueta: ${slug}`);
   return {
     servicio: attr(bloque.match(/<article[^>]*>/)[0], 'data-servicio'),
+    etiqueta: { icono: et[1], texto: desescapar(et[2].trim()) },
     resumen: desescapar(resumen.trim()),
     portada: { src: ruta(attr(img, 'src')), w: attr(img, 'width'), h: attr(img, 'height'), foco: foco(attr(img, 'style')) },
     fotos,
@@ -46,7 +49,8 @@ const enlaceWhatsApp = (s, t) => `https://wa.me/${TEL}?text=` + encodeURICompone
 
 const iconoWsp = '<svg class="sv-icon sv-icon--lleno" width="20" height="20" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#sv-i-wsp"/></svg>';
 const iconoFlecha = '<svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>';
-const botonWsp = href => `<a class="btn-primary sv-p-cta" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${iconoWsp}<span>Cotizar por WhatsApp</span></a>`;
+const botonWsp = (href, verde = false) => `<a class="btn-primary sv-p-cta${verde ? ' sv-p-cta--wsp' : ''}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${iconoWsp}<span>Cotizar por WhatsApp</span></a>`;
+const etiqueta = e => `<span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#${e.icono}"/></svg>${esc(e.texto)}</span>`;
 
 const jsonLd = datos => JSON.stringify(datos, null, 2).replace(/</g, '\\u003c').split('\n').map(l => `    ${l}`).join('\n');
 
@@ -83,15 +87,18 @@ const pie = `    <footer class="footer">
     </footer>`;
 
 // Sprite: los trazos de los iconos son los mismos que usa servicios.html
-const sprite = (() => {
-  const ids = ['sv-i-flecha', 'sv-i-check', 'sv-i-wsp'];
-  const simbolos = ids.map(id => catalogo.match(new RegExp(`<symbol id="${id}"[\\s\\S]*?</symbol>`))[0]);
+// El icono de aviso (sv-i-info) no existe en servicios.html: se dibuja aquí con el mismo trazo.
+const simboloInfo = '<symbol id="sv-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></symbol>';
+const sprite = ids => {
+  const simbolos = [...new Set(['sv-i-flecha', 'sv-i-check', 'sv-i-wsp', ...ids])]
+    .map(id => catalogo.match(new RegExp(`<symbol id="${id}"[\\s\\S]*?</symbol>`))[0]);
+  simbolos.push(simboloInfo);
   return `        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
             <defs>
 ${simbolos.map(s => `                ${s}`).join('\n')}
             </defs>
         </svg>`;
-})();
+};
 
 // ---- Página ---------------------------------------------------------------------------------
 function pagina(s, indice) {
@@ -121,10 +128,7 @@ function pagina(s, indice) {
     ],
   };
 
-  let n = 0;
-  const seccion = (id, h2, cuerpo, { oscura = false } = {}) => {
-    const alt = (n++ % 2) === 1;
-    return `        <section class="sv-p-seccion${oscura ? ' sv-p-seccion--oscura' : alt ? ' sv-p-seccion--alt' : ''}" aria-labelledby="${id}">
+  const seccion = (id, h2, cuerpo, { oscura = false } = {}) => `        <section class="sv-p-seccion${oscura ? ' sv-p-seccion--oscura' : ''}" aria-labelledby="${id}">
             <div class="container sv-p-fila" data-reveal="sube">
                 <h2 class="sv-p-h2" id="${id}">${esc(h2)}</h2>
                 <div class="sv-p-texto">
@@ -132,20 +136,26 @@ function pagina(s, indice) {
                 </div>
             </div>
         </section>`;
-  };
 
-  const incluye = seccion('sv-p-incluye', 'Qué incluye', lista('sv-p-check', s.alcances));
+  const incluye = `        <section class="sv-p-seccion sv-p-seccion--incluye" aria-labelledby="sv-p-incluye">
+            <div class="container" data-reveal="sube">
+                <div class="sv-p-bloque">
+                    <h2 class="sv-p-h2" id="sv-p-incluye">Qué incluye</h2>
+                    ${lista('sv-p-check', s.alcances)}
+                </div>
+            </div>
+        </section>`;
   const bloques = s.secciones.map((sec, i) => {
     let cuerpo = (sec.parrafos || []).map(p => `<p>${esc(p)}</p>`).join('\n                ');
     if (sec.lista) cuerpo += `\n                ${lista('sv-p-puntos', sec.lista)}`;
-    if (sec.nota) cuerpo += `\n                <p class="sv-p-nota">${esc(sec.nota)}</p>`;
+    if (sec.nota) cuerpo += `\n                <p class="sv-p-nota"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-info"/></svg><span>${esc(sec.nota)}</span></p>`;
     return seccion(`sv-p-s${i + 1}`, sec.h2, cuerpo.trim());
   });
 
-  const galeria = `        <section class="sv-p-seccion${(n++ % 2) === 1 ? ' sv-p-seccion--alt' : ''}" aria-labelledby="sv-p-galeria">
+  const galeria = `        <section class="sv-p-seccion sv-p-seccion--galeria" aria-labelledby="sv-p-galeria">
             <div class="container" data-reveal="sube">
                 <h2 class="sv-p-h2" id="sv-p-galeria">Fotografías de trabajos</h2>
-                <ul class="sv-p-galeria">
+                <ul class="sv-p-mosaico sv-p-mosaico--n${t.fotos.length}">
 ${t.fotos.map((f, i) => `                    <li><img src="${esc(f.src)}" alt="${esc(`${s.corto}: fotografía ${i + 1} de trabajos de ConstruElectriseg`)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"${f.foco ? ` style="--foco:${esc(f.foco)}"` : ''}></li>`).join('\n')}
                 </ul>
             </div>
@@ -153,22 +163,57 @@ ${t.fotos.map((f, i) => `                    <li><img src="${esc(f.src)}" alt="$
 
   const cotizar = seccion('sv-p-cotizar', 'Qué enviarnos para cotizar', `${lista('sv-p-puntos', s.cotizar)}
                 <div class="sv-p-acciones">
-                    ${botonWsp(wa)}
+                    ${botonWsp(wa, true)}
                     <a class="sv-p-enlace" href="../home.html#contacto">O escríbenos por el formulario</a>
                 </div>`, { oscura: true });
 
-  const enlacesOtros = otros.map(o => `                    <li><a href="${o.slug}.html"><span>${esc(o.corto)}</span>${iconoFlecha}</a></li>`)
-    .concat(`                    <li><a href="../servicios.html"><span>Ver todos los servicios</span>${iconoFlecha}</a></li>`).join('\n');
+  const tarjetasOtros = otros.map(o => {
+    const to = tarjeta(o.slug);
+    return `                    <li>
+                        <article class="sv-card sv-p-card">
+                            <div class="sv-card__media">
+                                <img src="${esc(to.portada.src)}" alt="" width="${to.portada.w}" height="${to.portada.h}" loading="lazy" decoding="async"${to.portada.foco ? ` style="--foco:${esc(to.portada.foco)}"` : ''}>
+                            </div>
+                            <div class="sv-card__body">
+                                ${etiqueta(to.etiqueta)}
+                                <h3 class="sv-card__title"><a class="sv-card__enlace" href="${o.slug}.html">${esc(to.servicio)}</a></h3>
+                            </div>
+                        </article>
+                    </li>`;
+  }).join('\n');
   const otrosServicios = `        <section class="sv-p-seccion" aria-labelledby="sv-p-otros">
-            <div class="container sv-p-fila" data-reveal="sube">
+            <div class="container" data-reveal="sube">
                 <h2 class="sv-p-h2" id="sv-p-otros">Otros servicios</h2>
-                <div class="sv-p-texto">
                 <ul class="sv-p-otros">
-${enlacesOtros}
+${tarjetasOtros}
+                    <li>
+                        <a class="sv-p-todos" href="../servicios.html"><span>Ver todos los servicios</span>${iconoFlecha}</a>
+                    </li>
                 </ul>
-                </div>
             </div>
         </section>`;
+
+  const hero = `        <section class="home-hero sv-p-hero" aria-labelledby="sv-p-titulo">
+            <div class="home-hero__grid container">
+                <div class="home-hero__copy">
+                    <nav class="sv-breadcrumb" aria-label="Ruta de navegación">
+                        <ol>
+                            <li><a href="../home.html">Inicio</a></li>
+                            <li><a href="../servicios.html">Servicios</a></li>
+                            <li><span aria-current="page">${esc(s.corto)}</span></li>
+                        </ol>
+                    </nav>
+                    ${etiqueta(t.etiqueta)}
+                    <h1 id="sv-p-titulo">${esc(s.titulo)}</h1>
+                    <p>${esc(s.entrada)}</p>
+                    ${botonWsp(wa)}
+                </div>
+                <figure class="home-hero__media">
+                    <img src="${esc(t.portada.src)}" alt="${esc(`${s.corto}: trabajo de ConstruElectriseg`)}" width="${t.portada.w}" height="${t.portada.h}" fetchpriority="high" decoding="async"${t.portada.foco ? ` style="--foco:${esc(t.portada.foco)}"` : ''}>
+                </figure>
+            </div>
+        </section>`;
+  const iconos = [t.etiqueta.icono, ...otros.map(o => tarjeta(o.slug).etiqueta.icono)];
 
   return `<!DOCTYPE html>
 <!-- Página generada por herramientas/paginas-servicio.mjs a partir de herramientas/servicios.json y de las tarjetas de servicios.html. No editar a mano: cambia el origen y vuelve a ejecutar el generador. -->
@@ -227,25 +272,9 @@ ${jsonLd(datos)}
     </header>
 
     <main>
-${sprite}
+${sprite(iconos)}
 
-        <section class="sv-header sv-p-header" aria-labelledby="sv-p-titulo">
-            <img class="sv-header__img" src="${esc(t.portada.src)}" alt="" width="${t.portada.w}" height="${t.portada.h}" fetchpriority="high" decoding="async"${t.portada.foco ? ` style="--foco:${esc(t.portada.foco)}"` : ''}>
-            <div class="container sv-header__inner">
-                <nav class="sv-breadcrumb" aria-label="Ruta de navegación">
-                    <ol>
-                        <li><a href="../home.html">Inicio</a></li>
-                        <li><a href="../servicios.html">Servicios</a></li>
-                        <li><span aria-current="page">${esc(s.corto)}</span></li>
-                    </ol>
-                </nav>
-                <h1 id="sv-p-titulo">${esc(s.titulo)}</h1>
-                <p class="sv-header__sub">${esc(s.entrada)}</p>
-                ${botonWsp(wa)}
-            </div>
-        </section>
-
-${[incluye, ...bloques, galeria, cotizar, otrosServicios].join('\n\n')}
+${[hero, incluye, ...bloques, galeria, cotizar, otrosServicios].join('\n\n')}
     </main>
 
 ${pie}
