@@ -16,7 +16,10 @@
     var DT_MAX = 0.05;              // límite del paso de tiempo (s)
     var APARICION = 0.9;            // duración de la aparición (s)
     var VEL_REF = 600;              // px/s que equivalen a velocidad 1
-    var DPR_MAX = 2;
+    var DPR_MAX = 2, DPR_AUTO = 1.5;
+    // Modo automático (táctil o pantalla pequeña): alcance y cercanía al botón menores
+    var R_MAX_AUTO = 230;
+    var DIST_AUTO_CERCA = 70, DIST_AUTO_LEJOS = 210;
     // Resplandor: pasadas anchas y tenues superpuestas, del borde al núcleo
     var RESPLANDOR = [54, 44, 35, 27, 20, 14, 9, 5];
     // Alfas altos a propósito: el CSS baja la opacidad del canvas. Muy bajos viran a lila por redondeo.
@@ -29,12 +32,14 @@
     var boton = hero.querySelector('.btn-primary');
 
     var mqPuntero = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var mqEstrecho = window.matchMedia('(max-width: 760px)');
     var mqReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     var canvas = null, ctx = null, ro = null, io = null;
     var ancho = 0, alto = 0, dpr = 1;
     var visible = true, rafId = 0, ultimo = 0, tiempo = 0, aparicion = 0;
-    var timerBoton = 0;
+    var auto = false;               // sin cursor: los halos se mueven solos
+    var alcance = R_MAX;
 
     // Cursor: cabeza y cola suavizadas
     var hx = 0, hy = 0, tx = 0, ty = 0, vel = 0;
@@ -70,7 +75,7 @@
         var r = hero.getBoundingClientRect();
         ancho = Math.max(1, Math.round(r.width));
         alto = Math.max(1, Math.round(r.height));
-        dpr = Math.min(window.devicePixelRatio || 1, DPR_MAX);
+        dpr = Math.min(window.devicePixelRatio || 1, auto ? DPR_AUTO : DPR_MAX);
         canvas.width = Math.round(ancho * dpr);
         canvas.height = Math.round(alto * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -124,7 +129,7 @@
             x0 = Math.min(x0, btn.x1 - btn.rad); x1 = Math.max(x1, btn.x2 + btn.rad);
             y0 = Math.min(y0, btn.y - btn.rad); y1 = Math.max(y1, btn.y + btn.rad);
         }
-        var pad = R_MAX + CELDA;
+        var pad = alcance + CELDA;
         x0 = Math.max(0, Math.floor((x0 - pad) / CELDA) * CELDA); y0 = Math.max(0, Math.floor((y0 - pad) / CELDA) * CELDA);
         x1 = Math.min(ancho + CELDA, x1 + pad); y1 = Math.min(alto + CELDA, y1 + pad);
         var cols = Math.ceil((x1 - x0) / CELDA) + 1, filas = Math.ceil((y1 - y0) / CELDA) + 1;
@@ -161,7 +166,7 @@
         for (var h = 0; h < NUM_HALOS; h++) {
             var p = fijo ? fijo[h] : ((t / PERIODO + h / NUM_HALOS) % 1);
             var inv = 1 - p;
-            var nivel = R_MIN + (R_MAX - R_MIN) * (1 - inv * inv);
+            var nivel = R_MIN + (alcance - R_MIN) * (1 - inv * inv);
             var alfa = enSalida(p / 0.18) * (1 - enSalida((p - 0.45) / 0.55)) * g * presencia;
             if (alfa < 0.003) continue;
 
@@ -196,10 +201,19 @@
         if (dt > DT_MAX) dt = DT_MAX;
         if (dt <= 0) return;
 
-        // Una sola lectura de layout por frame
-        var r = hero.getBoundingClientRect();
-        var mx = ptrX - r.left, my = ptrY - r.top;
-        var dentro = ptrDentro && mx >= 0 && my >= 0 && mx <= r.width && my <= r.height;
+        var mx, my, dentro;
+        if (auto) {
+            // Paseo lento por la zona del texto, sobre la foto; pasa cerca del botón y vuelve
+            var fondo = btn.ok ? btn.y : alto * 0.45;
+            mx = ancho * (0.54 + 0.4 * Math.sin(tiempo * 0.47));
+            my = fondo * (0.58 + 0.4 * Math.sin(tiempo * 0.71 + 1));
+            dentro = true;
+        } else {
+            // Una sola lectura de layout por frame
+            var r = hero.getBoundingClientRect();
+            mx = ptrX - r.left; my = ptrY - r.top;
+            dentro = ptrDentro && mx >= 0 && my >= 0 && mx <= r.width && my <= r.height;
+        }
         if (dentro && !estabaDentro) { hx = tx = mx; hy = ty = my; qC = 0; }
         estabaDentro = dentro;
 
@@ -225,7 +239,7 @@
         if (dentro && btn.ok) {
             var bx = hx < btn.x1 ? btn.x1 : hx > btn.x2 ? btn.x2 : hx, by = hy - btn.y;
             var db = Math.sqrt((hx - bx) * (hx - bx) + by * by) - btn.rad;
-            objB = 1 - suave(DIST_BOTON_CERCA, DIST_BOTON_LEJOS, db);
+            objB = 1 - suave(auto ? DIST_AUTO_CERCA : DIST_BOTON_CERCA, auto ? DIST_AUTO_LEJOS : DIST_BOTON_LEJOS, db);
         }
         qB += (objB - qB) * kq;
 
@@ -247,7 +261,7 @@
     }
 
     function alMover(e) {
-        if (e.pointerType === 'touch') return;
+        if (auto || e.pointerType === 'touch') return;
         ptrX = e.clientX; ptrY = e.clientY; ptrDentro = true;
     }
     function alSalir() { ptrDentro = false; }
@@ -264,8 +278,22 @@
         }
     }
 
+    function esAuto() { return !mqPuntero.matches || mqEstrecho.matches; }
+
+    function fijarModo() {
+        auto = esAuto();
+        alcance = auto ? R_MAX_AUTO : R_MAX;
+    }
+
+    function alCambiarModo() {
+        if (!canvas || esAuto() === auto) return;
+        fijarModo();
+        ptrDentro = false; estabaDentro = false; vel = 0; qC = 0; qB = 1;
+        ajustar();
+    }
+
     function activar() {
-        if (canvas) return;
+        fijarModo();
         var c = document.createElement('canvas');
         var cx = c.getContext('2d');
         if (!cx || typeof Path2D === 'undefined') return;
@@ -284,32 +312,19 @@
         io.observe(hero);
         hero.addEventListener('pointermove', alMover, { passive: true });
         hero.addEventListener('pointerleave', alSalir, { passive: true });
-        timerBoton = setTimeout(medirBoton, 1200); // tras la animación de entrada
+        setTimeout(medirBoton, 1200); // tras la animación de entrada
         ajustar();
         actualizarBucle();
     }
-
-    function desactivar() {
-        if (!canvas) return;
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = 0;
-        clearTimeout(timerBoton);
-        ro.disconnect(); io.disconnect();
-        hero.removeEventListener('pointermove', alMover);
-        hero.removeEventListener('pointerleave', alSalir);
-        canvas.remove();
-        canvas = ctx = ro = io = null;
-    }
-
-    function alCambiarPuntero() { if (mqPuntero.matches) activar(); else desactivar(); }
 
     function escuchar(mq, fn) {
         if (mq.addEventListener) mq.addEventListener('change', fn);
         else if (mq.addListener) mq.addListener(fn);
     }
 
-    escuchar(mqPuntero, alCambiarPuntero);
+    escuchar(mqPuntero, alCambiarModo);
+    escuchar(mqEstrecho, alCambiarModo);
     escuchar(mqReducido, alCambiarMovimiento);
     document.addEventListener('visibilitychange', actualizarBucle);
-    alCambiarPuntero();
+    activar();
 })();
