@@ -65,7 +65,7 @@
                 "@type": "Service",
                 "@id": "https://construelectriseg.pages.dev/servicios#redes-electricas",
                 "name": "Proyectos en redes de distribución; baja y media tensión",
-                "url": "https://construelectriseg.pages.dev/servicios#redes-electricas",
+                "url": "https://construelectriseg.pages.dev/servicio/redes-electricas",
                 "provider": {
                   "@id": "https://construelectriseg.pages.dev/#empresa"
                 },
@@ -79,7 +79,7 @@
                 "@type": "Service",
                 "@id": "https://construelectriseg.pages.dev/servicios#mantenimiento-tableros",
                 "name": "Mantenimiento de tableros eléctricos",
-                "url": "https://construelectriseg.pages.dev/servicios#mantenimiento-tableros",
+                "url": "https://construelectriseg.pages.dev/servicio/mantenimiento-tableros",
                 "provider": {
                   "@id": "https://construelectriseg.pages.dev/#empresa"
                 },
@@ -93,7 +93,7 @@
                 "@type": "Service",
                 "@id": "https://construelectriseg.pages.dev/servicios#tableros-automatizacion",
                 "name": "Tableros de control y automatización de procesos industriales",
-                "url": "https://construelectriseg.pages.dev/servicios#tableros-automatizacion",
+                "url": "https://construelectriseg.pages.dev/servicio/tableros-automatizacion",
                 "provider": {
                   "@id": "https://construelectriseg.pages.dev/#empresa"
                 },
@@ -107,7 +107,7 @@
                 "@type": "Service",
                 "@id": "https://construelectriseg.pages.dev/servicios#acondicionamiento-oficinas",
                 "name": "Acondicionamiento de Oficinas",
-                "url": "https://construelectriseg.pages.dev/servicios#acondicionamiento-oficinas",
+                "url": "https://construelectriseg.pages.dev/servicio/acondicionamiento-oficinas",
                 "provider": {
                   "@id": "https://construelectriseg.pages.dev/#empresa"
                 },
@@ -121,7 +121,7 @@
                 "@type": "Service",
                 "@id": "https://construelectriseg.pages.dev/servicios#camaras-videovigilancia",
                 "name": "Instalación y mantenimiento de cámaras de videovigilancia",
-                "url": "https://construelectriseg.pages.dev/servicios#camaras-videovigilancia",
+                "url": "https://construelectriseg.pages.dev/servicio/camaras-videovigilancia",
                 "provider": {
                   "@id": "https://construelectriseg.pages.dev/#empresa"
                 },
@@ -135,7 +135,7 @@
                 "@type": "Service",
                 "@id": "https://construelectriseg.pages.dev/servicios#observaciones-indeci",
                 "name": "Levantamiento de Observaciones Técnicas por INDECI",
-                "url": "https://construelectriseg.pages.dev/servicios#observaciones-indeci",
+                "url": "https://construelectriseg.pages.dev/servicio/observaciones-indeci",
                 "provider": {
                   "@id": "https://construelectriseg.pages.dev/#empresa"
                 },
@@ -344,7 +344,7 @@
             </div>
             <p class="sv-oculto" id="sv-estado" role="status" aria-live="polite"></p>
             <div class="container">
-                <!-- Para añadir un servicio: duplica un <article class="sv-card">, cambia data-categorias (electricidad, automatizacion, construccion, seguridad), data-servicio, la portada, el resumen, los alcances y las fotos de .sv-card__detalle. Añade un id único (slug) y crea Code/html/servicio/{slug}.html copiando otra página para compartir (cambia título, metas, imagen en Resource/images/compartir/{slug}.jpg y el slug de la redirección). -->
+                <!-- Para añadir un servicio: duplica un <article class="sv-card">, cambia data-categorias (electricidad, automatizacion, construccion, seguridad), data-servicio, la portada, el resumen, los alcances y las fotos de .sv-card__detalle. Añade un id único (slug) y añade el servicio a herramientas/servicios.json (textos), crea la imagen Resource/images/compartir/{slug}.jpg y ejecuta node herramientas/paginas-servicio.mjs para generar Code/html/servicio/{slug}.html. -->
                 <div class="sv-grid" id="sv-grid">
         <article class="sv-card" id="redes-electricas" data-categorias="electricidad" data-servicio="Proyectos en redes de distribución; baja y media tensión" data-reveal="sube" data-reveal-delay="0">
           <div class="sv-card__media">
@@ -354,10 +354,13 @@
             <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-bolt"/></svg>Electricidad y Redes</span>
             <h3 class="sv-card__title">Proyectos en redes de distribución; baja y media tensión</h3>
             <p class="sv-card__text">Postes, alumbrado público, acometidas y mantenimiento de redes eléctricas.</p>
-            <button type="button" class="sv-card__accion" aria-haspopup="dialog">
-              <span>Ver alcances y galería</span><span class="sv-oculto"> de Proyectos en redes de distribución; baja y media tensión</span>
-              <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
-            </button>
+            <div class="sv-card__acciones">
+              <button type="button" class="sv-card__accion" aria-haspopup="dialog">
+                <span>Ver alcances y galería</span><span class="sv-oculto"> de Proyectos en redes de distribución; baja y media tensión</span>
+                <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
+              </button>
+              <a class="sv-card__mas" href="/servicio/redes-electricas"><span>Más sobre este servicio</span><span class="sv-oculto">: Proyectos en redes de distribución; baja y media tensión</span></a>
+            </div>
           </div>
           <div class="sv-card__detalle" hidden>
             <ul class="sv-alcances">
@@ -388,10 +391,13 @@
             <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-bolt"/></svg>Electricidad y Redes</span>
             <h3 class="sv-card__title">Mantenimiento de tableros eléctricos</h3>
             <p class="sv-card__text">Tableros, subestaciones, transformadores, motores y luminarias industriales.</p>
-            <button type="button" class="sv-card__accion" aria-haspopup="dialog">
-              <span>Ver alcances y galería</span><span class="sv-oculto"> de Mantenimiento de tableros eléctricos</span>
-              <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
-            </button>
+            <div class="sv-card__acciones">
+              <button type="button" class="sv-card__accion" aria-haspopup="dialog">
+                <span>Ver alcances y galería</span><span class="sv-oculto"> de Mantenimiento de tableros eléctricos</span>
+                <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
+              </button>
+              <a class="sv-card__mas" href="/servicio/mantenimiento-tableros"><span>Más sobre este servicio</span><span class="sv-oculto">: Mantenimiento de tableros eléctricos</span></a>
+            </div>
           </div>
           <div class="sv-card__detalle" hidden>
             <ul class="sv-alcances">
@@ -419,10 +425,13 @@
             <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-cpu"/></svg>Automatización</span>
             <h3 class="sv-card__title">Tableros de control y automatización de procesos industriales</h3>
             <p class="sv-card__text">Diseño, cableado y puesta en marcha de tableros para control industrial.</p>
-            <button type="button" class="sv-card__accion" aria-haspopup="dialog">
-              <span>Ver alcances y galería</span><span class="sv-oculto"> de Tableros de control y automatización de procesos industriales</span>
-              <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
-            </button>
+            <div class="sv-card__acciones">
+              <button type="button" class="sv-card__accion" aria-haspopup="dialog">
+                <span>Ver alcances y galería</span><span class="sv-oculto"> de Tableros de control y automatización de procesos industriales</span>
+                <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
+              </button>
+              <a class="sv-card__mas" href="/servicio/tableros-automatizacion"><span>Más sobre este servicio</span><span class="sv-oculto">: Tableros de control y automatización de procesos industriales</span></a>
+            </div>
           </div>
           <div class="sv-card__detalle" hidden>
             <ul class="sv-alcances">
@@ -450,10 +459,13 @@
             <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-edificio"/></svg>Construcción</span>
             <h3 class="sv-card__title">Acondicionamiento de Oficinas</h3>
             <p class="sv-card__text">Instalaciones eléctricas, iluminación LED, mobiliario y divisiones de vidrio.</p>
-            <button type="button" class="sv-card__accion" aria-haspopup="dialog">
-              <span>Ver alcances y galería</span><span class="sv-oculto"> de Acondicionamiento de Oficinas</span>
-              <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
-            </button>
+            <div class="sv-card__acciones">
+              <button type="button" class="sv-card__accion" aria-haspopup="dialog">
+                <span>Ver alcances y galería</span><span class="sv-oculto"> de Acondicionamiento de Oficinas</span>
+                <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
+              </button>
+              <a class="sv-card__mas" href="/servicio/acondicionamiento-oficinas"><span>Más sobre este servicio</span><span class="sv-oculto">: Acondicionamiento de Oficinas</span></a>
+            </div>
           </div>
           <div class="sv-card__detalle" hidden>
             <ul class="sv-alcances">
@@ -482,10 +494,13 @@
             <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-escudo"/></svg>Seguridad e INDECI</span>
             <h3 class="sv-card__title">Instalación y mantenimiento de cámaras de videovigilancia</h3>
             <p class="sv-card__text">Sistemas para hogar, negocio u oficina: revisión, conexiones y pruebas.</p>
-            <button type="button" class="sv-card__accion" aria-haspopup="dialog">
-              <span>Ver alcances y galería</span><span class="sv-oculto"> de Instalación y mantenimiento de cámaras de videovigilancia</span>
-              <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
-            </button>
+            <div class="sv-card__acciones">
+              <button type="button" class="sv-card__accion" aria-haspopup="dialog">
+                <span>Ver alcances y galería</span><span class="sv-oculto"> de Instalación y mantenimiento de cámaras de videovigilancia</span>
+                <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
+              </button>
+              <a class="sv-card__mas" href="/servicio/camaras-videovigilancia"><span>Más sobre este servicio</span><span class="sv-oculto">: Instalación y mantenimiento de cámaras de videovigilancia</span></a>
+            </div>
           </div>
           <div class="sv-card__detalle" hidden>
             <ul class="sv-alcances">
@@ -512,10 +527,13 @@
             <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-escudo"/></svg>Seguridad e INDECI</span>
             <h3 class="sv-card__title">Levantamiento de Observaciones Técnicas por INDECI</h3>
             <p class="sv-card__text">Apoyo en licencias de funcionamiento, pozos a tierra y certificación industrial.</p>
-            <button type="button" class="sv-card__accion" aria-haspopup="dialog">
-              <span>Ver alcances y galería</span><span class="sv-oculto"> de Levantamiento de Observaciones Técnicas por INDECI</span>
-              <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
-            </button>
+            <div class="sv-card__acciones">
+              <button type="button" class="sv-card__accion" aria-haspopup="dialog">
+                <span>Ver alcances y galería</span><span class="sv-oculto"> de Levantamiento de Observaciones Técnicas por INDECI</span>
+                <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
+              </button>
+              <a class="sv-card__mas" href="/servicio/observaciones-indeci"><span>Más sobre este servicio</span><span class="sv-oculto">: Levantamiento de Observaciones Técnicas por INDECI</span></a>
+            </div>
           </div>
           <div class="sv-card__detalle" hidden>
             <ul class="sv-alcances">
