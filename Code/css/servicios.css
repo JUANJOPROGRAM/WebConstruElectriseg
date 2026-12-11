@@ -219,15 +219,18 @@ html.sv-sin-scroll .wsp-btn {
 /* Con JS: pista desplazada por transform */
 .sv-carrusel.is-ready .sv-carrusel__viewport {
   /* aire vertical para que la tarjeta ampliada no se corte; el margen negativo no mueve el layout */
-  padding-block: 48px;
-  margin-block: -48px;
+  padding-block: 96px;
+  margin-block: -96px;
   overflow: clip;
+  overflow-clip-margin: 16px;   /* la sombra lateral respira sin asomar la tarjeta vecina */
+  pointer-events: none;                  /* ese aire no debe tapar el título ni los puntos */
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
 }
 
 .sv-carrusel.is-ready .sv-carrusel__track {
+  pointer-events: auto;
   padding-bottom: 0;
   transition: transform 900ms var(--ease-in-out);
   will-change: transform;
@@ -242,7 +245,7 @@ html.sv-sin-scroll .wsp-btn {
 
 .sv-carrusel.is-ready .sv-photo {
   transform-origin: center;
-  transition: transform 350ms var(--ease-in-out), box-shadow 350ms var(--ease-in-out);
+  transition: transform 350ms var(--ease-in-out), box-shadow 350ms var(--ease-in-out), filter 350ms var(--ease-in-out);
 }
 
 .sv-carrusel.is-ready .sv-slide.es-primera .sv-photo {
@@ -263,9 +266,9 @@ html.sv-sin-scroll .wsp-btn {
 }
 
 .sv-carrusel.is-ready .sv-photo:focus-visible {
-  transform: scale(1.1);
-  box-shadow: 0 18px 30px -10px rgba(18, 26, 34, .32), 0 4px 12px rgba(18, 26, 34, .1);
-  transition: transform 450ms var(--ease-out), box-shadow 450ms var(--ease-out);
+  transform: scale(1.15);
+  box-shadow: 0 26px 44px -12px rgba(18, 26, 34, .55), 0 8px 20px rgba(18, 26, 34, .28);
+  transition: transform 450ms var(--ease-out), box-shadow 450ms var(--ease-out), filter 450ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -275,9 +278,16 @@ html.sv-sin-scroll .wsp-btn {
   }
 
   .sv-carrusel.is-ready .sv-slide:hover .sv-photo {
-    transform: scale(1.1);
-    box-shadow: 0 18px 30px -10px rgba(18, 26, 34, .32), 0 4px 12px rgba(18, 26, 34, .1);
-    transition: transform 450ms var(--ease-out), box-shadow 450ms var(--ease-out);
+    transform: scale(1.15);
+    box-shadow: 0 26px 44px -12px rgba(18, 26, 34, .55), 0 8px 20px rgba(18, 26, 34, .28);
+    transition: transform 450ms var(--ease-out), box-shadow 450ms var(--ease-out), filter 450ms var(--ease-out);
+  }
+}
+
+/* Las vecinas de la tarjeta señalada se oscurecen */
+@media (hover: hover) and (pointer: fine) {
+  .sv-carrusel.is-ready .sv-carrusel__track:has(.sv-slide:hover) .sv-slide:not(:hover) .sv-photo {
+    filter: brightness(.62) saturate(.7);
   }
 }
 
@@ -418,6 +428,13 @@ html.sv-sin-scroll .wsp-btn {
 
 .sv-carrusel.is-ready .sv-controles {
   display: flex;
+}
+
+/* Puntos y pausa por encima de la sombra de la tarjeta ampliada */
+.sv-dots,
+.sv-pausa {
+  position: relative;
+  z-index: 1;
 }
 
 .sv-dots {
@@ -703,15 +720,21 @@ html.sv-sin-scroll .wsp-btn {
   border: 1px solid #e1e4e2;
   border-radius: 20px;
   background: #fff;
-  transition: box-shadow .35s var(--ease-out);
+  transition: scale 350ms var(--ease-in-out), box-shadow 350ms var(--ease-in-out), z-index 0s 350ms;
 }
 
 .sv-card[hidden] {
   display: none;
 }
 
-.sv-card:hover {
-  box-shadow: var(--shadow-soft);
+/* Propiedad scale (no transform): no choca con las animaciones del scroll ni de los filtros */
+@media (hover: hover) and (pointer: fine) {
+  .sv-card:hover {
+    z-index: 5;
+    scale: 1.1;
+    box-shadow: 0 30px 54px -14px rgba(18, 26, 34, .42), 0 8px 22px rgba(18, 26, 34, .16);
+    transition: scale 450ms var(--ease-out), box-shadow 450ms var(--ease-out), z-index 0s;
+  }
 }
 
 .sv-card__media {
@@ -727,10 +750,6 @@ html.sv-sin-scroll .wsp-btn {
   object-fit: cover;
   object-position: var(--foco, center);
   transition: transform 700ms var(--ease-out);
-}
-
-.sv-card:hover .sv-card__media img {
-  transform: scale(1.05);
 }
 
 .sv-card__body {
@@ -1153,7 +1172,6 @@ html.sv-sin-scroll .wsp-btn {
 }
 
 @media (hover: none) {
-  .sv-card:hover .sv-card__media img,
   .sv-card:hover .sv-card__flecha {
     transform: none;
   }
@@ -1180,13 +1198,16 @@ html.sv-sin-scroll .wsp-btn {
     transform: none !important;
   }
 
+  .sv-card:hover {
+    scale: none;
+  }
+
   .sv-lightbox__contador,
   .sv-lightbox figcaption,
   .sv-lightbox .sv-flecha {
     transition: none !important;
   }
 
-  .sv-card:hover .sv-card__media img,
   .sv-card:hover .sv-card__flecha {
     transform: none;
   }
