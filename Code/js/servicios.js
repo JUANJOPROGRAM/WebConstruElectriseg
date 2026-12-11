@@ -11,6 +11,7 @@
   const EASE_IN = 'cubic-bezier(.7,0,.84,0)';
   const EASE_OUT = 'cubic-bezier(.16,1,.3,1)';
   const EASE_IN_OUT = 'cubic-bezier(.65,0,.35,1)';
+  const EASE_VUELO = 'cubic-bezier(.5,0,.1,1)'; // la foto arranca suave y frena al llegar
   const TEL_WSP = '51951710212';
   const NS_SVG = 'http://www.w3.org/2000/svg';
 
@@ -73,20 +74,23 @@
   }
 
   function abrirDialogo(dlg) {
-    if (dlg.open || dlg._cierre) return;
+    if (dlg.open || dlg._cierre) return false;
     bloquearScroll();
     dlg._bloqueado = true;
     dlg.showModal();
     void dlg.offsetWidth;                // fuerza el estado inicial antes de animar
     dlg.classList.add('is-open');
     avisarDialogos();
+    return true;
   }
 
   function cerrarDialogo(dlg) {
     if (!dlg.open) return Promise.resolve();
     if (dlg._cierre) return dlg._cierre;
     dlg.classList.remove('is-open');
-    const ms = movimientoReducido.matches ? 0 : duracionMs(dlg);
+    // Un diálogo puede animar algo propio (p. ej. la foto que vuela) y devolver su duración
+    const extra = typeof dlg._iniciarSalida === 'function' ? dlg._iniciarSalida() : 0;
+    const ms = Math.max(movimientoReducido.matches ? 0 : duracionMs(dlg), extra || 0);
     dlg._cierre = new Promise(resolver => {
       setTimeout(() => {
         dlg._cierre = null;
@@ -118,6 +122,30 @@
     const r = el.getBoundingClientRect();
     return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   };
+
+  // --- Skeleton: marca el contenedor mientras la foto carga ----------------
+  // Si la foto ya está cargada no hace nada (sin parpadeo). Sin JS las fotos se ven normales.
+  function prepararImagen(img, contenedor, alTerminar) {
+    if (!img) return;
+    const ficha = (img._svFicha = {});
+    if (img.complete) {
+      if (contenedor) contenedor.classList.remove('sv-skeleton');
+      img.classList.remove('sv-img-cargando');
+      return;
+    }
+    const terminar = fallo => {
+      if (img._svFicha !== ficha) return;
+      if (contenedor) contenedor.classList.remove('sv-skeleton');
+      img.classList.remove('sv-img-cargando');
+      if (fallo) img.classList.add('sv-img-fallo');   // fondo gris, sin brillo
+      if (alTerminar) alTerminar(fallo);
+    };
+    img.classList.remove('sv-img-fallo');
+    img.classList.add('sv-img-fade', 'sv-img-cargando');
+    if (contenedor) contenedor.classList.add('sv-skeleton');
+    img.addEventListener('load', () => terminar(false), { once: true });
+    img.addEventListener('error', () => terminar(true), { once: true });
+  }
 
   // --- Datos de las fotos del carrusel -----------------------------------
   const pista = $('.sv-carrusel__track');
@@ -168,6 +196,7 @@
     }
     originales.slice(-K).reverse().forEach(li => pista.insertBefore(clonar(li), pista.firstChild));
     originales.slice(0, K).forEach(li => pista.appendChild(clonar(li)));
+    $$('.sv-photo', pista).forEach(b => prepararImagen($('img', b), b));
 
     // Puntos de progreso
     const puntos = originales.map((_, idx) => {
@@ -185,6 +214,22 @@
     function medir() {
       const slides = $$(':scope > .sv-slide', pista);
       if (slides.length > K + 1) paso = slides[K + 1].getBoundingClientRect().left - slides[K].getBoundingClientRect().left; // con decimales: offsetLeft redondea y el error se acumula
+    }
+
+    // Cuántas tarjetas caben a la vez (con holgura para decimales)
+    function visiblesCount() {
+      return Math.max(1, Math.floor((viewport.clientWidth + 20) / (paso || 1) + 0.01));
+    }
+
+    // es-primera / es-ultima: la tarjeta crece hacia el lado libre al hacer hover (clones incluidos)
+    function marcarExtremos() {
+      const slides = $$(':scope > .sv-slide', pista);
+      slides.forEach(s => s.classList.remove('es-primera', 'es-ultima'));
+      if (!paso) return;
+      const a = slides[K + i];
+      const b = slides[K + i + visiblesCount() - 1];
+      if (a) a.classList.add('es-primera');
+      if (b) b.classList.add('es-ultima');
     }
 
     function posicion(n) {
@@ -208,6 +253,7 @@
       if (i < 0 || i >= N) {
         i = mod(i, N);
         colocar(false);
+        marcarExtremos();
       }
     }
 
@@ -219,12 +265,14 @@
       });
     }
 
-    function ir(n) {
+    function ir(n, instantaneo) {
       if (i < 0 || i >= N) normalizar();
       if (n === i) return;
       i = n;
-      colocar(true);
+      colocar(!instantaneo);
       marcarPunto();
+      marcarExtremos();
+      if (instantaneo) return;
       clearTimeout(respaldo);
       respaldo = setTimeout(normalizar, 1100);
       if (movimientoReducido.matches) normalizar();
@@ -307,10 +355,9 @@
     }
 
     // Foco por teclado sobre una foto fuera de vista: llevarla a la vista
-    function asegurarVisible(idx) {
+    function asegurarVisible(idx, instantaneo) {
       if (!Number.isFinite(idx)) return;
-      const visibles = Math.max(1, Math.floor((viewport.clientWidth + 20) / paso));
-      if (mod(idx - mod(i, N), N) >= visibles) ir(idx);
+      if (mod(idx - mod(i, N), N) >= visiblesCount()) ir(idx, instantaneo);
     }
 
     // --- Flechas ------------------------------------------------------------
@@ -371,7 +418,7 @@
     // Abrir lightbox (también desde clones)
     pista.addEventListener('click', e => {
       const boton = e.target.closest('.sv-photo');
-      if (boton && lightbox) lightbox.abrir(Number(boton.dataset.indice));
+      if (boton && lightbox) lightbox.abrir(Number(boton.dataset.indice), boton);
     });
 
     // --- Arranque -----------------------------------------------------------
@@ -379,6 +426,7 @@
     medir();
     marcarPunto();
     colocar(false);
+    marcarExtremos();
     if (movimientoReducido.matches) pausar('usuario', true);
     actualizarBotonPausa();
 
@@ -386,54 +434,212 @@
       new ResizeObserver(() => {
         medir();
         colocar(false);
+        marcarExtremos();
       }).observe(viewport);
     } else {
-      window.addEventListener('resize', () => { medir(); colocar(false); });
+      window.addEventListener('resize', () => { medir(); colocar(false); marcarExtremos(); });
     }
-    window.addEventListener('load', () => { medir(); colocar(false); });
+    window.addEventListener('load', () => { medir(); colocar(false); marcarExtremos(); });
 
     return { asegurarVisible };
   }
 
   // =========================================================================
-  // 2. Lightbox del carrusel
+  // 2. Lightbox del carrusel (la foto vuela desde/hacia la tarjeta)
   // =========================================================================
   function iniciarLightbox() {
     const dlg = $('.sv-lightbox');
     if (!dlg || !fotos.length) return null;
     const img = $('.sv-lightbox__img', dlg);
+    const marco = $('.sv-lightbox__marco', dlg) || img.parentElement;
     const cat = $('.sv-lightbox__cat', dlg);
     const tit = $('.sv-lightbox__titulo', dlg);
     const cont = $('.sv-lightbox__contador', dlg);
     const N = fotos.length;
+    const RADIO = 12;                   // radio de la foto en el lightbox
+    const RADIO_TARJETA = 16;           // radio de la tarjeta del carrusel
+    const ocultas = new Set();          // tarjetas invisibles mientras la foto vuela
     let actual = 0;
+    let vuelo = null;                   // animación de apertura/cierre
+    let fundido = null;                 // animación al cambiar de foto
+
+    function ocultar(boton) {
+      if (!boton) return;
+      boton.classList.add('is-vuelo');
+      ocultas.add(boton);
+    }
+
+    function restaurar() {
+      ocultas.forEach(b => b.classList.remove('is-vuelo'));
+      ocultas.clear();
+    }
+
+    function detener() {
+      [vuelo, fundido].forEach(a => { if (a) a.cancel(); });
+      vuelo = null;
+      fundido = null;
+      img.style.transformOrigin = '';
+    }
+
+    // Tamaño exacto de la foto (cabe en 86vw x 80vh; 94vw x 72vh en móvil) sin esperar a la carga
+    function ajustarTamano(f) {
+      const movil = window.matchMedia('(max-width: 760px)').matches;
+      const w = Number(f.w) || 1600;
+      const h = Number(f.h) || 1200;
+      const k = Math.min(window.innerWidth * (movil ? 0.94 : 0.86) / w, window.innerHeight * (movil ? 0.72 : 0.8) / h, 1);
+      img.style.width = Math.round(w * k) + 'px';
+      img.style.height = Math.round(h * k) + 'px';
+    }
 
     function mostrar(n) {
       actual = mod(n, N);
       const f = fotos[actual];
-      img.src = f.src;
       img.width = Number(f.w) || 1600;
       img.height = Number(f.h) || 1200;
+      ajustarTamano(f);
+      img.src = f.src;
       img.alt = f.titulo;
+      prepararImagen(img, marco);
       cat.textContent = f.categoria;
       tit.textContent = f.titulo;
       cont.textContent = `${actual + 1} / ${N}`;
     }
 
-    function abrir(n) {
-      mostrar(n);
-      abrirDialogo(dlg);
-      const cerrar = $('.sv-lightbox__cerrar', dlg);
-      if (cerrar) cerrar.focus({ preventScroll: true });
+    // object-position de la miniatura en 0..1
+    function posicionObjeto(boton) {
+      const mini = boton && $('img', boton);
+      const partes = (mini ? getComputedStyle(mini).objectPosition : '50% 50%').split(' ');
+      const num = t => (t && t.endsWith('%') ? parseFloat(t) / 100 : 0.5);
+      return [num(partes[0]), num(partes[1])];
     }
 
-    $('.sv-lightbox__prev', dlg)?.addEventListener('click', () => mostrar(actual - 1));
-    $('.sv-lightbox__next', dlg)?.addEventListener('click', () => mostrar(actual + 1));
+    // Transformación + recorte que hacen que la foto (F) ocupe exactamente la tarjeta (C) con cover
+    function geometria(F, C, pos) {
+      const [fx, fy] = pos;
+      const s = Math.max(C.width / F.width, C.height / F.height);
+      const ox = s * F.width - C.width;
+      const oy = s * F.height - C.height;
+      const tx = C.left - ox * fx - F.left;
+      const ty = C.top - oy * fy - F.top;
+      return {
+        transform: `translate(${tx}px, ${ty}px) scale(${s})`,
+        clipPath: `inset(${oy * fy / s}px ${ox * (1 - fx) / s}px ${oy * (1 - fy) / s}px ${ox * fx / s}px round ${RADIO_TARJETA / s}px)`
+      };
+    }
+
+    const recorteFinal = `inset(0px round ${RADIO}px)`;
+
+    // Tarjeta (original o clon) del índice dado que está de verdad a la vista
+    function tarjetaVisible(idx) {
+      const vp = $('.sv-carrusel__viewport');
+      if (!vp) return null;
+      const lim = vp.getBoundingClientRect();
+      const izq = Math.max(lim.left, 0);
+      const der = Math.min(lim.right, window.innerWidth);
+      let mejor = null;
+      let mejorArea = 0;
+      $$(`.sv-photo[data-indice="${Number(idx)}"]`, pista).forEach(b => {
+        const r = b.getBoundingClientRect();
+        const ancho = Math.min(r.right, der) - Math.max(r.left, izq);
+        const alto = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+        if (ancho <= 0 || alto <= 0) return;
+        const area = ancho * alto;
+        if (area >= 0.6 * r.width * r.height && area > mejorArea) {
+          mejor = b;
+          mejorArea = area;
+        }
+      });
+      return mejor;
+    }
+
+    function desvanecer(ms) {
+      img.style.transformOrigin = 'center';
+      vuelo = img.animate(
+        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: movimientoReducido.matches ? 'none' : 'scale(.97)' }],
+        { duration: ms, easing: EASE_IN, fill: 'forwards' }
+      );
+      return ms;
+    }
+
+    function abrir(n, boton) {
+      if (dlg.open || dlg._cierre) return;
+      detener();
+      restaurar();
+      mostrar(n);
+      if (!abrirDialogo(dlg)) return;
+      const cerrar = $('.sv-lightbox__cerrar', dlg);
+      if (cerrar) cerrar.focus({ preventScroll: true });
+
+      if (movimientoReducido.matches || !boton) {
+        vuelo = img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+        return;
+      }
+      img.style.transformOrigin = '0 0';
+      const F = img.getBoundingClientRect();
+      const C = boton.getBoundingClientRect();
+      if (!F.width || !C.width) return;
+      const g = geometria(F, C, posicionObjeto(boton));
+      ocultar(boton);
+      const mia = img.animate(
+        [{ transform: g.transform, clipPath: g.clipPath }, { transform: 'none', clipPath: recorteFinal }],
+        { duration: 680, easing: EASE_VUELO, fill: 'backwards' }
+      );
+      vuelo = mia;
+      mia.finished.then(() => {
+        if (vuelo !== mia) return;
+        vuelo = null;
+        img.style.transformOrigin = '';
+        restaurar();
+      }).catch(() => {});
+    }
+
+    // Salida: la foto vuelve a la tarjeta visible de su índice; si no hay, fundido + escala .97
+    dlg._iniciarSalida = () => {
+      let desdeT = 'none';
+      let desdeC = recorteFinal;
+      if (vuelo && vuelo.playState === 'running') {
+        const cs = getComputedStyle(img);
+        desdeT = cs.transform;
+        if (cs.clipPath && cs.clipPath !== 'none') desdeC = cs.clipPath;
+      }
+      detener();
+      restaurar();
+      if (movimientoReducido.matches) return desvanecer(160);
+      if (carrusel) carrusel.asegurarVisible(actual, true);
+      const destino = tarjetaVisible(actual);
+      if (!destino) return desvanecer(200);
+      img.style.transformOrigin = '0 0';
+      const F = img.getBoundingClientRect();
+      const C = destino.getBoundingClientRect();
+      const g = geometria(F, C, posicionObjeto(destino));
+      ocultar(destino);
+      vuelo = img.animate(
+        [{ transform: desdeT, clipPath: desdeC }, { transform: g.transform, clipPath: g.clipPath }],
+        { duration: 460, easing: EASE_IN_OUT, fill: 'forwards' }
+      );
+      return 460;
+    };
+
+    // Cambio de foto: fundido breve con desplazamiento de 24px en la dirección
+    function cambiar(dir) {
+      if (dlg._cierre) return;
+      detener();
+      restaurar();
+      mostrar(actual + dir);
+      if (movimientoReducido.matches) return;
+      fundido = img.animate(
+        [{ opacity: 0, transform: `translateX(${24 * dir}px)` }, { opacity: 1, transform: 'none' }],
+        { duration: 260, easing: EASE_OUT }
+      );
+    }
+
+    $('.sv-lightbox__prev', dlg)?.addEventListener('click', () => cambiar(-1));
+    $('.sv-lightbox__next', dlg)?.addEventListener('click', () => cambiar(1));
     $('.sv-lightbox__cerrar', dlg)?.addEventListener('click', () => cerrarDialogo(dlg));
 
     dlg.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); mostrar(actual - 1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); mostrar(actual + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); cambiar(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); cambiar(1); }
     });
 
     // Clic en el fondo (fuera de imagen, pie y botones)
@@ -441,9 +647,15 @@
       if (!e.target.closest('button, img, figcaption')) cerrarDialogo(dlg);
     });
 
-    // Devuelve el foco a la tarjeta original (no al clon)
+    window.addEventListener('resize', () => {
+      if (dlg.open && !vuelo) ajustarTamano(fotos[actual]);
+    });
+
+    // Limpia el vuelo y devuelve el foco a la tarjeta original (no al clon)
     alCerrar(dlg, () => {
-      if (carrusel) carrusel.asegurarVisible(actual);
+      detener();
+      restaurar();
+      if (carrusel) carrusel.asegurarVisible(actual, true);
       fotos[actual].boton.focus({ preventScroll: true });
     });
 
@@ -459,6 +671,7 @@
     if (!grilla || !botones.length) return null;
     const tarjetas = $$('.sv-card', grilla);
     const estado = $('#sv-estado');
+    $$('.sv-card__media', grilla).forEach(m => prepararImagen($('img', m), m));
     let filtroActual = 'todos';
     let fase = null;          // transición en curso: { salen, entran, aplicado }
     let ficha = 0;            // identifica la transición vigente
@@ -621,8 +834,19 @@
           im.setAttribute('aria-hidden', 'true');
           contenedorFotos.appendChild(im);
           imgs[k] = im;
+          prepararImagen(im, null, () => {
+            if (imgs[idx] !== im) return;
+            actualizarEsqueleto();
+            programar();
+          });
         }
         return imgs[k];
+      }
+
+      // El esqueleto se ve mientras la foto activa no ha cargado
+      function actualizarEsqueleto() {
+        const act = imgs[idx];
+        mini.classList.toggle('sv-skeleton', !!act && !act.complete);
       }
 
       function mostrar(k) {
@@ -637,12 +861,14 @@
           else im.setAttribute('aria-hidden', 'true');
         });
         if (contador) contador.textContent = `${idx + 1}/${N}`;
+        actualizarEsqueleto();
         return actual;
       }
 
       function programar() {
         clearTimeout(temporizador);
         if (detenido || enPausa || N < 2 || movimientoReducido.matches) return;
+        if (imgs[idx] && !imgs[idx].complete) return;   // espera a que cargue la foto activa
         temporizador = setTimeout(() => {
           mostrar(idx + 1);
           programar();
@@ -677,6 +903,7 @@
         mini.removeEventListener('focusout', alDesenfocar);
         manejadores.forEach(([b, fn]) => b.removeEventListener('click', fn));
         contenedorFotos.textContent = '';
+        mini.classList.remove('sv-skeleton');
         limpiarMini = () => {};
       };
 

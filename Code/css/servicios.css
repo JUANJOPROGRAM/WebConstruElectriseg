@@ -192,6 +192,7 @@ html.sv-sin-scroll .wsp-btn {
 
 .sv-carrusel__escena {
   position: relative;
+  display: flow-root;
 }
 
 /* Sin JS: scroll horizontal nativo */
@@ -217,6 +218,9 @@ html.sv-sin-scroll .wsp-btn {
 
 /* Con JS: pista desplazada por transform */
 .sv-carrusel.is-ready .sv-carrusel__viewport {
+  /* aire vertical para que la tarjeta ampliada no se corte; el margen negativo no mueve el layout */
+  padding-block: 48px;
+  margin-block: -48px;
   overflow: clip;
   touch-action: pan-y;
   user-select: none;
@@ -227,6 +231,65 @@ html.sv-sin-scroll .wsp-btn {
   padding-bottom: 0;
   transition: transform 900ms var(--ease-in-out);
   will-change: transform;
+}
+
+/* Hover: crece la tarjeta entera (4/3 intacto); la vecina queda debajo */
+.sv-carrusel.is-ready .sv-slide {
+  position: relative;
+  z-index: 0;
+  transition: z-index 0s linear 350ms;   /* baja al TERMINAR la salida */
+}
+
+.sv-carrusel.is-ready .sv-photo {
+  transform-origin: center;
+  transition: transform 350ms var(--ease-in-out), box-shadow 350ms var(--ease-in-out);
+}
+
+.sv-carrusel.is-ready .sv-slide.es-primera .sv-photo {
+  transform-origin: left center;
+}
+
+.sv-carrusel.is-ready .sv-slide.es-ultima .sv-photo {
+  transform-origin: right center;
+}
+
+.sv-carrusel.is-ready .sv-slide.es-primera.es-ultima .sv-photo {
+  transform-origin: center;
+}
+
+.sv-carrusel.is-ready .sv-slide:has(.sv-photo:focus-visible) {
+  z-index: 5;
+  transition-delay: 0s;
+}
+
+.sv-carrusel.is-ready .sv-photo:focus-visible {
+  transform: scale(1.1);
+  box-shadow: 0 18px 30px -10px rgba(18, 26, 34, .32), 0 4px 12px rgba(18, 26, 34, .1);
+  transition: transform 450ms var(--ease-out), box-shadow 450ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sv-carrusel.is-ready .sv-slide:hover {
+    z-index: 5;
+    transition-delay: 0s;
+  }
+
+  .sv-carrusel.is-ready .sv-slide:hover .sv-photo {
+    transform: scale(1.1);
+    box-shadow: 0 18px 30px -10px rgba(18, 26, 34, .32), 0 4px 12px rgba(18, 26, 34, .1);
+    transition: transform 450ms var(--ease-out), box-shadow 450ms var(--ease-out);
+  }
+}
+
+/* Mientras su foto vuela al lightbox, la tarjeta de origen no se ve */
+.sv-photo.is-vuelo {
+  visibility: hidden;
+}
+
+/* Con el cursor sobre una tarjeta, la que conserva el foco no se queda agrandada */
+.sv-carrusel.is-ready .sv-carrusel__track:has(.sv-slide:hover) .sv-slide:not(:hover) .sv-photo:focus-visible {
+  transform: none;
+  box-shadow: none;
 }
 
 /* Tarjeta de foto */
@@ -253,7 +316,6 @@ html.sv-sin-scroll .wsp-btn {
   height: 100%;
   object-fit: cover;
   object-position: var(--foco, center);
-  transition: transform 600ms var(--ease-out);
   -webkit-user-drag: none;
 }
 
@@ -263,12 +325,6 @@ html.sv-sin-scroll .wsp-btn {
   inset: 40% 0 0;
   background: linear-gradient(180deg, rgba(14, 17, 20, 0) 0%, rgba(14, 17, 20, .62) 45%, rgba(14, 17, 20, .9) 100%);
   pointer-events: none;
-}
-
-@media (hover: hover) {
-  .sv-photo:hover img {
-    transform: scale(1.05);
-  }
 }
 
 .sv-photo:focus-visible {
@@ -456,9 +512,6 @@ html.sv-sin-scroll .wsp-btn {
   border: 0;
   background: transparent;
   color: #fff;
-  opacity: 0;
-  transform: scale(.97);
-  transition: opacity 180ms var(--ease-in), transform 180ms var(--ease-in);
 }
 
 .sv-lightbox[open] {
@@ -466,16 +519,42 @@ html.sv-sin-scroll .wsp-btn {
   place-items: center;
 }
 
-.sv-lightbox.is-open {
-  opacity: 1;
-  transform: none;
-  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
-}
-
 .sv-lightbox::backdrop {
   background: rgba(10, 12, 14, .84);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 380ms var(--ease-in-out);
+}
+
+.sv-lightbox.is-open::backdrop {
+  opacity: 1;
+  transition: opacity 260ms var(--ease-out);
+}
+
+/* Contador, pie y botones aparecen en fundido (los textos con 120ms de retraso) */
+.sv-lightbox__contador,
+.sv-lightbox figcaption,
+.sv-lightbox .sv-flecha {
+  opacity: 0;
+  transition: opacity 200ms var(--ease-in), background-color .25s var(--ease-out);
+}
+
+.sv-lightbox.is-open .sv-lightbox__contador,
+.sv-lightbox.is-open figcaption,
+.sv-lightbox.is-open .sv-flecha {
+  opacity: 1;
+  transition: opacity 260ms var(--ease-out), background-color .25s var(--ease-out);
+}
+
+.sv-lightbox.is-open .sv-lightbox__contador,
+.sv-lightbox.is-open figcaption {
+  transition-delay: 120ms;
+}
+
+.sv-lightbox__marco {
+  position: relative;
+  border-radius: 12px;
 }
 
 .sv-lightbox__figura {
@@ -491,6 +570,7 @@ html.sv-sin-scroll .wsp-btn {
   height: auto;
   max-width: 86vw;
   max-height: 80vh;
+  display: block;
   object-fit: contain;
   border-radius: 12px;
   background: rgba(255, 255, 255, .06);
@@ -1084,7 +1164,6 @@ html.sv-sin-scroll .wsp-btn {
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .sv-carrusel.is-ready .sv-carrusel__track,
-  .sv-photo img,
   .sv-card,
   .sv-card__media img,
   .sv-card__flecha,
@@ -1097,7 +1176,16 @@ html.sv-sin-scroll .wsp-btn {
     transition: none !important;
   }
 
-  .sv-photo:hover img,
+  .sv-carrusel .sv-photo {
+    transform: none !important;
+  }
+
+  .sv-lightbox__contador,
+  .sv-lightbox figcaption,
+  .sv-lightbox .sv-flecha {
+    transition: none !important;
+  }
+
   .sv-card:hover .sv-card__media img,
   .sv-card:hover .sv-card__flecha {
     transform: none;
@@ -1129,5 +1217,89 @@ html.sv-sin-scroll .wsp-btn {
 @media (max-width: 760px) {
   .sv-card {
     scroll-margin-top: 86px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Skeleton con brillo (shimmer) mientras cargan las fotos
+   -------------------------------------------------------------------------- */
+.sv-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #dfe3e2;
+}
+
+.sv-skeleton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, .9) 50%, rgba(255, 255, 255, 0) 80%);
+  transform: translateX(-100%);
+  animation: sv-shimmer 1.6s linear infinite;
+  pointer-events: none;
+}
+
+/* En el carrusel, el texto se vuelve dos barras grises hasta que llega la foto */
+.sv-photo::after,
+.sv-photo__info > * {
+  transition: opacity 350ms var(--ease-out), background-color 350ms var(--ease-out), color 350ms var(--ease-out);
+}
+
+.sv-photo.sv-skeleton::after {
+  opacity: 0;
+}
+
+.sv-photo.sv-skeleton .sv-photo__info > * {
+  border-color: transparent;
+  border-radius: 8px;
+  background-color: #c6cccb;
+  color: transparent;
+}
+
+.sv-lightbox .sv-skeleton {
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, .08);
+}
+
+.sv-lightbox .sv-skeleton::before {
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, .16) 50%, rgba(255, 255, 255, 0) 80%);
+}
+
+@keyframes sv-shimmer {
+  to { transform: translateX(100%); }
+}
+
+/* La foto aparece en fundido al cargar (la clase se mantiene para que la transición exista al quitar .sv-img-cargando) */
+img.sv-img-fade {
+  transition: opacity 350ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+.sv-card__media img.sv-img-fade {
+  transition: opacity 350ms var(--ease-out), transform 700ms var(--ease-out);
+}
+
+.sv-mini__img.sv-img-fade {
+  transition: opacity 600ms var(--ease-in-out);
+}
+
+img.sv-img-cargando,
+.sv-mini__img.sv-img-cargando,
+img.sv-img-fallo {
+  opacity: 0;
+}
+
+.sv-card__media {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-skeleton::before {
+    display: none;
+    animation: none;
+  }
+
+  img.sv-img-fade {
+    transition: none !important;
   }
 }
