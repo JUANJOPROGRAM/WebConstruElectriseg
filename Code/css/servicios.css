@@ -1426,10 +1426,6 @@ img.sv-img-fallo {
   line-height: 1.6;
 }
 
-.sv-p-cta .sv-icon {
-  font-size: 1.3rem;
-}
-
 .sv-p-hero__foto {
   position: relative;
   margin-top: clamp(26px, 3.2vw, 44px);
@@ -1731,54 +1727,128 @@ img.sv-img-fallo {
   margin-top: 32px;
 }
 
-/* Botón verde de WhatsApp: el de la portada, el de la banda y la pastilla que viaja entre ambos */
+/* Botón verde de WhatsApp: el de la portada, el de la banda y la pastilla que viaja entre ambos.
+   Los tres comparten tamaño y vidrio verde; los estáticos son más opacos que la pastilla. */
+.btn-primary.sv-p-cta {
+  gap: 12px;
+  min-width: min(300px, 100%);
+  min-height: 58px;
+  padding: 0 clamp(22px, 5vw, 36px);
+  font-size: 1.08rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.sv-p-cta .sv-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.sv-p-cta span {
+  white-space: nowrap;
+}
+
 .btn-primary.sv-p-cta--wsp {
-  background: var(--green);
-  box-shadow: 0 12px 28px rgba(8, 32, 19, .22);
-  color: #07391d;
+  border: 1px solid rgba(255, 255, 255, .5);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 55%),
+    rgba(37, 211, 102, .94);
+  box-shadow: 0 12px 28px rgba(8, 32, 19, .22), inset 0 1px 0 rgba(255, 255, 255, .45);
+  color: #04230f;
 }
 
 .btn-primary.sv-p-cta--wsp:hover {
-  background: #4be382;
-  box-shadow: 0 16px 34px rgba(8, 32, 19, .28);
+  transform: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .44), rgba(255, 255, 255, .06) 55%),
+    rgba(72, 226, 129, .96);
+  box-shadow: 0 18px 36px rgba(8, 32, 19, .3), inset 0 1px 0 rgba(255, 255, 255, .55);
 }
 
 .sv-p-seccion--oscura .btn-primary.sv-p-cta--wsp {
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .45);
 }
 
 /* Pastilla flotante (cotizar-flotante.js): se crea solo con JavaScript */
-.sv-p-flota {
+.btn-primary.sv-p-flota {
   position: fixed;
   z-index: 900;
   inset: auto 0 calc(20px + env(safe-area-inset-bottom)) 0;
-  width: fit-content;
+  width: min(calc(100vw - 48px), 360px);
+  min-width: 0;
   margin-inline: auto;
   transform-origin: 0 0;
   visibility: hidden;
   opacity: 0;
-  box-shadow: 0 14px 32px rgba(8, 32, 19, .3);
-  transition: opacity .18s ease, visibility 0s .18s;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 55%),
+    rgba(37, 211, 102, .8);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 14px 32px rgba(8, 32, 19, .3), inset 0 1px 0 rgba(255, 255, 255, .45);
+  transition: opacity .18s ease, visibility 0s .18s, background .2s ease, box-shadow .3s ease;
 }
 
-.sv-p-flota.is-on {
+.btn-primary.sv-p-flota.is-on {
   visibility: visible;
   opacity: 1;
   transition-delay: 0s;
 }
 
 .btn-primary.sv-p-flota:hover {
-  box-shadow: 0 18px 38px rgba(8, 32, 19, .34);
+  transform: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .44), rgba(255, 255, 255, .06) 55%),
+    rgba(72, 226, 129, .84);
+  box-shadow: 0 20px 40px rgba(8, 32, 19, .34), inset 0 1px 0 rgba(255, 255, 255, .55);
 }
 
-/* Mientras la pastilla ocupa el sitio de un botón real, este se oculta para no verlo doble */
-.sv-p-cta.is-viaje {
-  opacity: 0;
+@media (min-width: 700px) {
+  .btn-primary.sv-p-flota {
+    width: fit-content;
+    min-width: 300px;
+  }
 }
 
-/* Hueco al final para que la pastilla no tape el pie */
-.sv-p.tiene-flota .footer-bottom {
-  padding-bottom: calc(86px + env(safe-area-inset-bottom));
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .btn-primary.sv-p-flota,
+  .btn-primary.sv-p-flota:hover {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 55%),
+      #25d366;
+  }
+}
+
+/* En un traslado, el botón que sale o llega se oculta mientras viajan los granos */
+.btn-primary.sv-p-cta.is-viaje {
+  visibility: hidden;
+  transition: none;
+}
+
+/* El botón de origen se borra de izquierda a derecha a la vez que se sueltan los granos */
+.sv-p-cta.is-deshace {
+  -webkit-mask-image: linear-gradient(90deg, transparent 45.8%, #000 54.2%);
+  mask-image: linear-gradient(90deg, transparent 45.8%, #000 54.2%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 81.25% 0;
+  mask-position: 81.25% 0;
+}
+
+/* Lienzo de los granos: a pantalla completa, justo bajo la pastilla */
+.sv-p-granos {
+  position: fixed;
+  z-index: 899;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sv-p-granos[hidden] {
+  display: none;
 }
 
 .sv-p-enlace {
@@ -1874,11 +1944,20 @@ img.sv-img-fallo {
 }
 
 .sv-p-flota:focus-visible {
-  outline: 3px solid var(--blue-dark);
-  outline-offset: 3px;
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px rgba(4, 35, 15, .9), 0 14px 32px rgba(8, 32, 19, .3);
 }
 
 @media (max-width: 1100px) {
+  .sv-p-hero h1 {
+    grid-column: 1 / span 6;
+  }
+
+  .sv-p-hero__lado {
+    grid-column: 7 / -1;
+  }
+
   .sv-p-otros {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1995,11 +2074,11 @@ img.sv-img-fallo {
   }
 
   .sv-p-hero__hoja img,
-  .sv-p-flota {
+  .btn-primary.sv-p-flota {
     transition: none;
   }
 
-  .sv-p-flota.is-on {
+  .btn-primary.sv-p-flota.is-on {
     transition: opacity .15s linear;
   }
 
