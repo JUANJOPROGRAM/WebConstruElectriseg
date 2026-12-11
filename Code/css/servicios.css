@@ -731,7 +731,7 @@ html.sv-sin-scroll .wsp-btn {
 @media (hover: hover) and (pointer: fine) {
   .sv-card:hover {
     z-index: 5;
-    scale: 1.1;
+    scale: 1.05;
     box-shadow: 0 30px 54px -14px rgba(18, 26, 34, .42), 0 8px 22px rgba(18, 26, 34, .16);
     transition: scale 450ms var(--ease-out), box-shadow 450ms var(--ease-out), z-index 0s;
   }
