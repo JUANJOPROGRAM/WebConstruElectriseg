@@ -110,9 +110,9 @@
             </defs>
         </svg>
 
-        <section class="home-hero sv-p-hero" aria-labelledby="sv-p-titulo">
-            <div class="home-hero__grid container">
-                <div class="home-hero__copy">
+        <section class="sv-p-hero" aria-labelledby="sv-p-titulo">
+            <div class="container">
+                <div class="sv-p-hero__top">
                     <nav class="sv-breadcrumb" aria-label="Ruta de navegación">
                         <ol>
                             <li><a href="../home.html">Inicio</a></li>
@@ -121,13 +121,24 @@
                         </ol>
                     </nav>
                     <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-bolt"/></svg>Electricidad y Redes</span>
-                    <h1 id="sv-p-titulo">Redes eléctricas de baja y media tensión en Cajamarca</h1>
-                    <p>Instalamos y mantenemos las redes que llevan la energía hasta tu predio: desde el montaje de postes y alumbrado hasta la acometida y el tablero que protege tu instalación.</p>
-                    <a class="btn-primary sv-p-cta" href="https://wa.me/51951710212?text=Hola%2C%20ConstruElectriseg.%20Quisiera%20cotizar%20este%20servicio%3A%0A%0A*Proyectos%20en%20redes%20de%20distribuci%C3%B3n%3B%20baja%20y%20media%20tensi%C3%B3n*%0APostes%2C%20alumbrado%20p%C3%BAblico%2C%20acometidas%20y%20mantenimiento%20de%20redes%20el%C3%A9ctricas.%0A%0Ahttps%3A%2F%2Fconstruelectriseg.pages.dev%2Fservicio%2Fredes-electricas%0A%0ANombre%3A%0ACiudad%20o%20distrito%3A%0ADetalle%20de%20lo%20que%20necesito%3A" target="_blank" rel="noopener noreferrer"><svg class="sv-icon sv-icon--lleno" width="20" height="20" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#sv-i-wsp"/></svg><span>Cotizar por WhatsApp</span></a>
                 </div>
-                <figure class="home-hero__media">
-                    <img src="../../../Resource/images/servicios/servicio-06/serv06_b.webp" alt="Redes de distribución eléctrica: trabajo de ConstruElectriseg" width="750" height="1000" fetchpriority="high" decoding="async" style="--foco:center 30%">
-                </figure>
+                <div class="sv-p-hero__grid">
+                    <h1 id="sv-p-titulo">Redes eléctricas de baja y media tensión en Cajamarca</h1>
+                    <div class="sv-p-hero__lado">
+                        <p>Instalamos y mantenemos las redes que llevan la energía hasta tu predio: desde el montaje de postes y alumbrado hasta la acometida y el tablero que protege tu instalación.</p>
+                        <a class="btn-primary sv-p-cta sv-p-cta--wsp" href="https://wa.me/51951710212?text=Hola%2C%20ConstruElectriseg.%20Quisiera%20cotizar%20este%20servicio%3A%0A%0A*Proyectos%20en%20redes%20de%20distribuci%C3%B3n%3B%20baja%20y%20media%20tensi%C3%B3n*%0APostes%2C%20alumbrado%20p%C3%BAblico%2C%20acometidas%20y%20mantenimiento%20de%20redes%20el%C3%A9ctricas.%0A%0Ahttps%3A%2F%2Fconstruelectriseg.pages.dev%2Fservicio%2Fredes-electricas%0A%0ANombre%3A%0ACiudad%20o%20distrito%3A%0ADetalle%20de%20lo%20que%20necesito%3A" target="_blank" rel="noopener noreferrer"><svg class="sv-icon sv-icon--lleno" width="20" height="20" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#sv-i-wsp"/></svg><span>Cotizar por WhatsApp</span></a>
+                    </div>
+                </div>
+                <div class="sv-p-hero__foto">
+                    <figure class="sv-p-hero__banda">
+                        <img src="../../../Resource/images/servicios/servicio-06/serv06_b.webp" alt="Redes de distribución eléctrica: trabajo de ConstruElectriseg" width="750" height="1000" fetchpriority="high" decoding="async" style="--foco:center 30%">
+                    </figure>
+                    <ul class="sv-p-hero__hoja" aria-label="Más fotografías del servicio">
+                        <li><a href="#fotos" aria-label="Ver la fotografía 1 de 3 en la galería de trabajos"><img src="../../../Resource/images/servicios/servicio-06/serv06_a.webp" alt="" width="750" height="1000" loading="lazy" decoding="async" style="--foco:center 30%"></a></li>
+                        <li><a href="#fotos" aria-label="Ver la fotografía 2 de 3 en la galería de trabajos"><img src="../../../Resource/images/servicios/servicio-06/serv06_c.webp" alt="" width="750" height="1000" loading="lazy" decoding="async" style="--foco:center 30%"></a></li>
+                        <li><a href="#fotos" aria-label="Ver la fotografía 3 de 3 en la galería de trabajos"><img src="../../../Resource/images/servicios/servicio-06/serv06_d.webp" alt="" width="750" height="1000" loading="lazy" decoding="async" style="--foco:center 30%"></a></li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -172,7 +183,7 @@
             </div>
         </section>
 
-        <section class="sv-p-seccion sv-p-seccion--galeria" aria-labelledby="sv-p-galeria">
+        <section class="sv-p-seccion sv-p-seccion--galeria" id="fotos" aria-labelledby="sv-p-galeria">
             <div class="container" data-reveal="sube">
                 <h2 class="sv-p-h2" id="sv-p-galeria">Fotografías de trabajos</h2>
                 <ul class="sv-p-mosaico sv-p-mosaico--n7">
@@ -268,12 +279,8 @@
         </div>
     </footer>
 
-    <a href="https://wa.me/51951710212" class="wsp-btn" id="wsp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contacto por WhatsApp">
-        <svg viewBox="0 0 448 512" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false"><use href="#sv-i-wsp"/></svg>
-    </a>
-
     <script src="../../js/navbar.js"></script>
-    <script src="../../js/wspbtn.js"></script>
     <script src="../../js/scroll-reveal.js"></script>
+    <script src="../../js/cotizar-flotante.js" defer></script>
 </body>
 </html>

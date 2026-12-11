@@ -152,7 +152,7 @@ function pagina(s, indice) {
     return seccion(`sv-p-s${i + 1}`, sec.h2, cuerpo.trim());
   });
 
-  const galeria = `        <section class="sv-p-seccion sv-p-seccion--galeria" aria-labelledby="sv-p-galeria">
+  const galeria = `        <section class="sv-p-seccion sv-p-seccion--galeria" id="fotos" aria-labelledby="sv-p-galeria">
             <div class="container" data-reveal="sube">
                 <h2 class="sv-p-h2" id="sv-p-galeria">Fotografías de trabajos</h2>
                 <ul class="sv-p-mosaico sv-p-mosaico--n${t.fotos.length}">
@@ -193,9 +193,15 @@ ${tarjetasOtros}
             </div>
         </section>`;
 
-  const hero = `        <section class="home-hero sv-p-hero" aria-labelledby="sv-p-titulo">
-            <div class="home-hero__grid container">
-                <div class="home-hero__copy">
+  // Miniaturas de la portada: otras fotos del mismo servicio (no la de portada), como máximo tres
+  const extras = t.fotos.filter(f => f.src !== t.portada.src).slice(0, 3);
+  const hoja = extras.length ? `
+                    <ul class="sv-p-hero__hoja" aria-label="Más fotografías del servicio">
+${extras.map((f, i) => `                        <li><a href="#fotos" aria-label="Ver la fotografía ${i + 1} de ${extras.length} en la galería de trabajos"><img src="${esc(f.src)}" alt="" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"${f.foco ? ` style="--foco:${esc(f.foco)}"` : ''}></a></li>`).join('\n')}
+                    </ul>` : '';
+  const hero = `        <section class="sv-p-hero" aria-labelledby="sv-p-titulo">
+            <div class="container">
+                <div class="sv-p-hero__top">
                     <nav class="sv-breadcrumb" aria-label="Ruta de navegación">
                         <ol>
                             <li><a href="../home.html">Inicio</a></li>
@@ -204,13 +210,19 @@ ${tarjetasOtros}
                         </ol>
                     </nav>
                     ${etiqueta(t.etiqueta)}
-                    <h1 id="sv-p-titulo">${esc(s.titulo)}</h1>
-                    <p>${esc(s.entrada)}</p>
-                    ${botonWsp(wa)}
                 </div>
-                <figure class="home-hero__media">
-                    <img src="${esc(t.portada.src)}" alt="${esc(`${s.corto}: trabajo de ConstruElectriseg`)}" width="${t.portada.w}" height="${t.portada.h}" fetchpriority="high" decoding="async"${t.portada.foco ? ` style="--foco:${esc(t.portada.foco)}"` : ''}>
-                </figure>
+                <div class="sv-p-hero__grid">
+                    <h1 id="sv-p-titulo">${esc(s.titulo)}</h1>
+                    <div class="sv-p-hero__lado">
+                        <p>${esc(s.entrada)}</p>
+                        ${botonWsp(wa, true)}
+                    </div>
+                </div>
+                <div class="sv-p-hero__foto">
+                    <figure class="sv-p-hero__banda">
+                        <img src="${esc(t.portada.src)}" alt="${esc(`${s.corto}: trabajo de ConstruElectriseg`)}" width="${t.portada.w}" height="${t.portada.h}" fetchpriority="high" decoding="async"${t.portada.foco ? ` style="--foco:${esc(t.portada.foco)}"` : ''}>
+                    </figure>${hoja}
+                </div>
             </div>
         </section>`;
   const iconos = [t.etiqueta.icono, ...otros.map(o => tarjeta(o.slug).etiqueta.icono)];
@@ -279,13 +291,9 @@ ${[hero, incluye, ...bloques, galeria, cotizar, otrosServicios].join('\n\n')}
 
 ${pie}
 
-    <a href="https://wa.me/${TEL}" class="wsp-btn" id="wsp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contacto por WhatsApp">
-        <svg viewBox="0 0 448 512" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false"><use href="#sv-i-wsp"/></svg>
-    </a>
-
     <script src="../../js/navbar.js"></script>
-    <script src="../../js/wspbtn.js"></script>
     <script src="../../js/scroll-reveal.js"></script>
+    <script src="../../js/cotizar-flotante.js" defer></script>
 </body>
 </html>
 `;

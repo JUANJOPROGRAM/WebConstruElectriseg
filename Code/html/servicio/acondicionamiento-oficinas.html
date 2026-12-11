@@ -111,9 +111,9 @@
             </defs>
         </svg>
 
-        <section class="home-hero sv-p-hero" aria-labelledby="sv-p-titulo">
-            <div class="home-hero__grid container">
-                <div class="home-hero__copy">
+        <section class="sv-p-hero" aria-labelledby="sv-p-titulo">
+            <div class="container">
+                <div class="sv-p-hero__top">
                     <nav class="sv-breadcrumb" aria-label="Ruta de navegación">
                         <ol>
                             <li><a href="../home.html">Inicio</a></li>
@@ -122,13 +122,24 @@
                         </ol>
                     </nav>
                     <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-edificio"/></svg>Construcción</span>
-                    <h1 id="sv-p-titulo">Acondicionamiento de oficinas en Cajamarca</h1>
-                    <p>Preparamos tu oficina para trabajar: instalaciones eléctricas, iluminación, mobiliario, divisiones y acabados, coordinados en un mismo proyecto.</p>
-                    <a class="btn-primary sv-p-cta" href="https://wa.me/51951710212?text=Hola%2C%20ConstruElectriseg.%20Quisiera%20cotizar%20este%20servicio%3A%0A%0A*Acondicionamiento%20de%20Oficinas*%0AInstalaciones%20el%C3%A9ctricas%2C%20iluminaci%C3%B3n%20LED%2C%20mobiliario%20y%20divisiones%20de%20vidrio.%0A%0Ahttps%3A%2F%2Fconstruelectriseg.pages.dev%2Fservicio%2Facondicionamiento-oficinas%0A%0ANombre%3A%0ACiudad%20o%20distrito%3A%0ADetalle%20de%20lo%20que%20necesito%3A" target="_blank" rel="noopener noreferrer"><svg class="sv-icon sv-icon--lleno" width="20" height="20" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#sv-i-wsp"/></svg><span>Cotizar por WhatsApp</span></a>
                 </div>
-                <figure class="home-hero__media">
-                    <img src="../../../Resource/images/servicios/servicio-03/serv03d.webp" alt="Acondicionamiento de oficinas: trabajo de ConstruElectriseg" width="1600" height="1200" fetchpriority="high" decoding="async">
-                </figure>
+                <div class="sv-p-hero__grid">
+                    <h1 id="sv-p-titulo">Acondicionamiento de oficinas en Cajamarca</h1>
+                    <div class="sv-p-hero__lado">
+                        <p>Preparamos tu oficina para trabajar: instalaciones eléctricas, iluminación, mobiliario, divisiones y acabados, coordinados en un mismo proyecto.</p>
+                        <a class="btn-primary sv-p-cta sv-p-cta--wsp" href="https://wa.me/51951710212?text=Hola%2C%20ConstruElectriseg.%20Quisiera%20cotizar%20este%20servicio%3A%0A%0A*Acondicionamiento%20de%20Oficinas*%0AInstalaciones%20el%C3%A9ctricas%2C%20iluminaci%C3%B3n%20LED%2C%20mobiliario%20y%20divisiones%20de%20vidrio.%0A%0Ahttps%3A%2F%2Fconstruelectriseg.pages.dev%2Fservicio%2Facondicionamiento-oficinas%0A%0ANombre%3A%0ACiudad%20o%20distrito%3A%0ADetalle%20de%20lo%20que%20necesito%3A" target="_blank" rel="noopener noreferrer"><svg class="sv-icon sv-icon--lleno" width="20" height="20" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#sv-i-wsp"/></svg><span>Cotizar por WhatsApp</span></a>
+                    </div>
+                </div>
+                <div class="sv-p-hero__foto">
+                    <figure class="sv-p-hero__banda">
+                        <img src="../../../Resource/images/servicios/servicio-03/serv03d.webp" alt="Acondicionamiento de oficinas: trabajo de ConstruElectriseg" width="1600" height="1200" fetchpriority="high" decoding="async">
+                    </figure>
+                    <ul class="sv-p-hero__hoja" aria-label="Más fotografías del servicio">
+                        <li><a href="#fotos" aria-label="Ver la fotografía 1 de 3 en la galería de trabajos"><img src="../../../Resource/images/servicios/servicio-03/serv03a.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async"></a></li>
+                        <li><a href="#fotos" aria-label="Ver la fotografía 2 de 3 en la galería de trabajos"><img src="../../../Resource/images/servicios/servicio-03/serv03b.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async"></a></li>
+                        <li><a href="#fotos" aria-label="Ver la fotografía 3 de 3 en la galería de trabajos"><img src="../../../Resource/images/servicios/servicio-03/serv03c.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async"></a></li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -173,7 +184,7 @@
             </div>
         </section>
 
-        <section class="sv-p-seccion sv-p-seccion--galeria" aria-labelledby="sv-p-galeria">
+        <section class="sv-p-seccion sv-p-seccion--galeria" id="fotos" aria-labelledby="sv-p-galeria">
             <div class="container" data-reveal="sube">
                 <h2 class="sv-p-h2" id="sv-p-galeria">Fotografías de trabajos</h2>
                 <ul class="sv-p-mosaico sv-p-mosaico--n5">
@@ -267,12 +278,8 @@
         </div>
     </footer>
 
-    <a href="https://wa.me/51951710212" class="wsp-btn" id="wsp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contacto por WhatsApp">
-        <svg viewBox="0 0 448 512" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false"><use href="#sv-i-wsp"/></svg>
-    </a>
-
     <script src="../../js/navbar.js"></script>
-    <script src="../../js/wspbtn.js"></script>
     <script src="../../js/scroll-reveal.js"></script>
+    <script src="../../js/cotizar-flotante.js" defer></script>
 </body>
 </html>
