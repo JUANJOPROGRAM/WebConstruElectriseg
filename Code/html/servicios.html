@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConstruElectriseg | Servicios</title>
+    <meta name="description" content="Soluciones especializadas en construcción, electricidad y seguridad.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_PE">
+    <meta property="og:site_name" content="ConstruElectriseg">
+    <meta property="og:title" content="Servicios de ingeniería y construcción | ConstruElectriseg">
+    <meta property="og:description" content="Soluciones especializadas en construcción, electricidad y seguridad.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/JUANJOPROGRAM/WebConstruElectriseg/master/Resource/images/compartir/mantenimiento-tableros.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/JUANJOPROGRAM/WebConstruElectriseg/master/Resource/images/compartir/mantenimiento-tableros.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/registro.css">
+    <link rel="stylesheet" href="../css/servicios.css">
+    <noscript><style>.sv-card__detalle[hidden]{display:block}.sv-fotos,.sv-card__accion{display:none}.sv-alcances{margin:12px 0 0;padding-left:1.2em;color:#525a63;font-size:.92rem}</style></noscript>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container container">
+            <a href="home.html" class="logo" aria-label="ConstruElectriseg, inicio">CONSTRU<span>ELECTRISEG</span></a>
+            
+            <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-controls="nav-links" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="home.html">Home</a>
+                <a href="servicios.html" class="active" aria-current="page">Servicios</a>
+                <a href="home.html#contacto" class="btn-contacto">Contáctanos</a> 
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sprite de iconos: trazo 1.8, redondeado -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <defs>
+                <symbol id="sv-i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></symbol>
+                <symbol id="sv-i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+                <symbol id="sv-i-edificio" viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16M2.5 21h19M9 9h2M13 9h2M9 13h2M13 13h2M10 21v-4h4v4"/></symbol>
+                <symbol id="sv-i-escudo" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 8 7.5 9.5 4.4-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+                <symbol id="sv-i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+                <symbol id="sv-i-izq" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+                <symbol id="sv-i-der" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+                <symbol id="sv-i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+                <symbol id="sv-i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+                <symbol id="sv-i-pausa" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+                <symbol id="sv-i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+                <symbol id="sv-i-wsp" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol>
+            </defs>
+        </svg>
+
+        <!-- 1. Cabecera compacta -->
+        <section class="sv-header" aria-labelledby="sv-titulo">
+            <img class="sv-header__img" src="../../Resource/images/servicios/servicio-02/ser2d.jpg" alt="" width="1600" height="1200" fetchpriority="high" decoding="async">
+            <div class="container sv-header__inner">
+                <nav class="sv-breadcrumb" aria-label="Ruta de navegación">
+                    <ol>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="servicios.html" aria-current="page">Servicios</a></li>
+                    </ol>
+                </nav>
+                <h1 id="sv-titulo">Servicios de ingeniería y construcción</h1>
+                <p class="sv-header__sub">Soluciones especializadas en construcción, electricidad y seguridad.</p>
+            </div>
+        </section>
+
+        <!-- 2. Carrusel automático de trabajo en campo -->
+        <section class="sv-trabajos" aria-labelledby="sv-trabajos-titulo">
+            <div class="container">
+                <div class="sv-encabezado" data-reveal="foco">
+                    <p class="sv-kicker">Trabajo en campo</p>
+                    <h2 id="sv-trabajos-titulo">Experiencia que se ve.</h2>
+                </div>
+                <div class="sv-carrusel" id="sv-carrusel" role="region" aria-roledescription="carrusel" aria-label="Galería de trabajos realizados">
+                    <div class="sv-carrusel__escena">
+                        <div class="sv-carrusel__viewport">
+                            <ul class="sv-carrusel__track">
+          <li class="sv-slide" data-indice="0">
+            <button type="button" class="sv-photo" data-indice="0" aria-haspopup="dialog" style="--foco:center 30%">
+              <img src="../../Resource/images/servicios/servicio-06/serv06_a.jpg" alt="" width="750" height="1000" decoding="async" draggable="false">
+              <span class="sv-photo__info">
+                <span class="sv-pill">Electricidad y Redes</span>
+                <span class="sv-photo__title"><span class="sv-oculto">Ampliar foto: </span>Proyectos en redes de distribución; baja y media tensión</span>
+              </span>
+            </button>
+          </li>
+          <li class="sv-slide" data-indice="1">
+            <button type="button" class="sv-photo" data-indice="1" aria-haspopup="dialog" style="--foco:center 30%">
+              <img src="../../Resource/images/servicios/servicio-04/serv04_e.jpg" alt="" width="720" height="960" decoding="async" draggable="false">
+              <span class="sv-photo__info">
+                <span class="sv-pill">Automatización</span>
+                <span class="sv-photo__title"><span class="sv-oculto">Ampliar foto: </span>Tableros de control y automatización de procesos industriales</span>
+              </span>
+            </button>
+          </li>
+          <li class="sv-slide" data-indice="2">
+            <button type="button" class="sv-photo" data-indice="2" aria-haspopup="dialog">
+              <img src="../../Resource/images/servicios/servicio-03/serv03c.jpeg" alt="" width="1600" height="1200" decoding="async" draggable="false">
+              <span class="sv-photo__info">
+                <span class="sv-pill">Construcción</span>
+                <span class="sv-photo__title"><span class="sv-oculto">Ampliar foto: </span>Acondicionamiento de Oficinas</span>
+              </span>
+            </button>
+          </li>
+          <li class="sv-slide" data-indice="3">
+            <button type="button" class="sv-photo" data-indice="3" aria-haspopup="dialog" style="--foco:center 28%">
+              <img src="../../Resource/images/servicios/servicio-01/serv1a.jpeg" alt="" width="900" height="1600" loading="lazy" decoding="async" draggable="false">
+              <span class="sv-photo__info">
+                <span class="sv-pill">Seguridad e INDECI</span>
+                <span class="sv-photo__title"><span class="sv-oculto">Ampliar foto: </span>Levantamiento de Observaciones Técnicas por INDECI</span>
+              </span>
+            </button>
+          </li>
+          <li class="sv-slide" data-indice="4">
+            <button type="button" class="sv-photo" data-indice="4" aria-haspopup="dialog">
+              <img src="../../Resource/images/servicios/servicio-05/serv05_a.jpeg" alt="" width="1600" height="1200" loading="lazy" decoding="async" draggable="false">
+              <span class="sv-photo__info">
+                <span class="sv-pill">Seguridad e INDECI</span>
+                <span class="sv-photo__title"><span class="sv-oculto">Ampliar foto: </span>Instalación y mantenimiento de cámaras de videovigilancia</span>
+              </span>
+            </button>
+          </li>
+          <li class="sv-slide" data-indice="5">
+            <button type="button" class="sv-photo" data-indice="5" aria-haspopup="dialog" style="--foco:center 15%">
+              <img src="../../Resource/images/servicios/servicio-02/ser2c.jpg" alt="" width="1200" height="1600" loading="lazy" decoding="async" draggable="false">
+              <span class="sv-photo__info">
+                <span class="sv-pill">Electricidad y Redes</span>
+                <span class="sv-photo__title"><span class="sv-oculto">Ampliar foto: </span>Mantenimiento de tableros eléctricos</span>
+              </span>
+            </button>
+          </li>
+          <li class="sv-slide" data-indice="6">
+            <button type="button" class="sv-photo" data-indice="6" aria-haspopup="dialog" style="--foco:center 30%">
+              <img src="../../Resource/images/servicios/servicio-04/serv04_a.jpg" alt="" width="720" height="960" loading="lazy" decoding="async" draggable="false">
+              <span class="sv-photo__info">
+                <span class="sv-pill">Automatización</span>
+                <span class="sv-photo__title"><span class="sv-oculto">Ampliar foto: </span>Tableros de control y automatización de procesos industriales</span>
+              </span>
+            </button>
+          </li>
+          <li class="sv-slide" data-indice="7">
+            <button type="button" class="sv-photo" data-indice="7" aria-haspopup="dialog" style="--foco:center 30%">
+              <img src="../../Resource/images/servicios/servicio-06/serv06_d.jpg" alt="" width="750" height="1000" loading="lazy" decoding="async" draggable="false">
+              <span class="sv-photo__info">
+                <span class="sv-pill">Electricidad y Redes</span>
+                <span class="sv-photo__title"><span class="sv-oculto">Ampliar foto: </span>Proyectos en redes de distribución; baja y media tensión</span>
+              </span>
+            </button>
+          </li>
+          <li class="sv-slide" data-indice="8">
+            <button type="button" class="sv-photo" data-indice="8" aria-haspopup="dialog">
+              <img src="../../Resource/images/servicios/servicio-03/serv03a.jpeg" alt="" width="1600" height="1200" loading="lazy" decoding="async" draggable="false">
+              <span class="sv-photo__info">
+                <span class="sv-pill">Construcción</span>
+                <span class="sv-photo__title"><span class="sv-oculto">Ampliar foto: </span>Acondicionamiento de Oficinas</span>
+              </span>
+            </button>
+          </li>
+                            </ul>
+                        </div>
+                        <button type="button" class="sv-flecha sv-flecha--prev" data-dir="-1" aria-label="Foto anterior"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-izq"/></svg></button>
+                        <button type="button" class="sv-flecha sv-flecha--next" data-dir="1" aria-label="Foto siguiente"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-der"/></svg></button>
+                    </div>
+                    <div class="sv-controles">
+                        <div class="sv-dots"></div>
+                        <button type="button" class="sv-pausa" aria-label="Pausar carrusel"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-pausa"/></svg></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox del carrusel (se rellena desde servicios.js) -->
+        <dialog class="sv-lightbox" aria-label="Galería ampliada">
+            <p class="sv-lightbox__contador" aria-live="polite"></p>
+            <button type="button" class="sv-flecha sv-lightbox__cerrar" aria-label="Cerrar galería" autofocus><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-cerrar"/></svg></button>
+            <button type="button" class="sv-flecha sv-lightbox__prev" aria-label="Foto anterior"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-izq"/></svg></button>
+            <button type="button" class="sv-flecha sv-lightbox__next" aria-label="Foto siguiente"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-der"/></svg></button>
+            <figure class="sv-lightbox__figura">
+                <div class="sv-lightbox__marco"><img class="sv-lightbox__img" src="" alt="" width="1600" height="1200"></div>
+                <figcaption><span class="sv-pill sv-lightbox__cat"></span><span class="sv-lightbox__titulo"></span></figcaption>
+            </figure>
+        </dialog>
+
+        <!-- 4. Catálogo de servicios -->
+        <section class="sv-catalogo" id="catalogo-servicios" aria-labelledby="sv-catalogo-titulo">
+            <div class="container">
+                <header class="sv-encabezado" data-reveal="foco">
+                    <h2 id="sv-catalogo-titulo">Soluciones hechas para ti.</h2>
+                    <p>Explora nuestros trabajos y descubre cómo podemos ayudarte en cada etapa.</p>
+                </header>
+            </div>
+            <div class="sv-filtros-wrap">
+                <div class="sv-filtros" role="group" aria-label="Filtrar servicios por categoría">
+          <button type="button" class="sv-filtro" data-filtro="todos" aria-pressed="true">Todos<span class="sv-filtro__n" aria-hidden="true"></span></button>
+          <button type="button" class="sv-filtro" data-filtro="electricidad" aria-pressed="false">Electricidad y Redes<span class="sv-filtro__n" aria-hidden="true"></span></button>
+          <button type="button" class="sv-filtro" data-filtro="automatizacion" aria-pressed="false">Automatización<span class="sv-filtro__n" aria-hidden="true"></span></button>
+          <button type="button" class="sv-filtro" data-filtro="construccion" aria-pressed="false">Construcción<span class="sv-filtro__n" aria-hidden="true"></span></button>
+          <button type="button" class="sv-filtro" data-filtro="seguridad" aria-pressed="false">Seguridad e INDECI<span class="sv-filtro__n" aria-hidden="true"></span></button>
+                </div>
+            </div>
+            <p class="sv-oculto" id="sv-estado" role="status" aria-live="polite"></p>
+            <div class="container">
+                <!-- Para añadir un servicio: duplica un <article class="sv-card">, cambia data-categorias (electricidad, automatizacion, construccion, seguridad), data-servicio, la portada, el resumen, los alcances y las fotos de .sv-card__detalle. Añade un id único (slug) y crea Code/html/servicio/{slug}.html copiando otra página para compartir (cambia título, metas, imagen en Resource/images/compartir/{slug}.jpg y el slug de la redirección). -->
+                <div class="sv-grid" id="sv-grid">
+        <article class="sv-card" id="redes-electricas" data-categorias="electricidad" data-servicio="Proyectos en redes de distribución; baja y media tensión" data-reveal="sube" data-reveal-delay="0">
+          <div class="sv-card__media">
+            <img src="../../Resource/images/servicios/servicio-06/serv06_b.jpg" alt="Proyectos en redes de distribución; baja y media tensión" width="750" height="1000" loading="lazy" decoding="async" style="--foco:center 30%">
+          </div>
+          <div class="sv-card__body">
+            <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-bolt"/></svg>Electricidad y Redes</span>
+            <h3 class="sv-card__title">Proyectos en redes de distribución; baja y media tensión</h3>
+            <p class="sv-card__text">Postes, alumbrado público, acometidas y mantenimiento de redes eléctricas.</p>
+            <button type="button" class="sv-card__accion" aria-haspopup="dialog">
+              <span>Ver alcances y galería</span><span class="sv-oculto"> de Proyectos en redes de distribución; baja y media tensión</span>
+              <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
+            </button>
+          </div>
+          <div class="sv-card__detalle" hidden>
+            <ul class="sv-alcances">
+              <li>Instalación de redes de distribución en baja y media tensión</li>
+              <li>Montaje de postes, luminarias LED y sistemas de alumbrado público</li>
+              <li>Instalación y mantenimiento de acometidas eléctricas</li>
+              <li>Instalación de tableros eléctricos, interruptores y protecciones</li>
+              <li>Mantenimiento preventivo y correctivo de redes eléctricas</li>
+              <li>Ejecución de proyectos eléctricos integrales</li>
+            </ul>
+            <ul class="sv-fotos">
+              <li data-src="../../Resource/images/servicios/servicio-06/serv06_a.jpg" data-alt="Redes de distribución eléctrica, fotografía 1" data-w="750" data-h="1000" data-foco="center 30%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-06/serv06_b.jpg" data-alt="Redes de distribución eléctrica, fotografía 2" data-w="750" data-h="1000" data-foco="center 30%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-06/serv06_c.jpg" data-alt="Redes de distribución eléctrica, fotografía 3" data-w="750" data-h="1000" data-foco="center 30%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-06/serv06_d.jpg" data-alt="Redes de distribución eléctrica, fotografía 4" data-w="750" data-h="1000" data-foco="center 30%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-06/serv06_e.jpg" data-alt="Redes de distribución eléctrica, fotografía 5" data-w="1200" data-h="1600" data-foco="center 30%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-06/serv06_f.jpg" data-alt="Redes de distribución eléctrica, fotografía 6" data-w="1200" data-h="1600" data-foco="center 30%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-06/serv06_g.jpeg" data-alt="Redes de distribución eléctrica, fotografía 7" data-w="1200" data-h="1404" data-foco="center 30%"></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="sv-card" id="mantenimiento-tableros" data-categorias="electricidad automatizacion" data-servicio="Mantenimiento de tableros eléctricos" data-reveal="sube" data-reveal-delay="80">
+          <div class="sv-card__media">
+            <img src="../../Resource/images/servicios/servicio-02/ser2c.jpg" alt="Mantenimiento de tableros eléctricos" width="1200" height="1600" loading="lazy" decoding="async" style="--foco:center 25%">
+          </div>
+          <div class="sv-card__body">
+            <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-bolt"/></svg>Electricidad y Redes</span>
+            <h3 class="sv-card__title">Mantenimiento de tableros eléctricos</h3>
+            <p class="sv-card__text">Tableros, subestaciones, transformadores, motores y luminarias industriales.</p>
+            <button type="button" class="sv-card__accion" aria-haspopup="dialog">
+              <span>Ver alcances y galería</span><span class="sv-oculto"> de Mantenimiento de tableros eléctricos</span>
+              <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
+            </button>
+          </div>
+          <div class="sv-card__detalle" hidden>
+            <ul class="sv-alcances">
+              <li>Sistemas de iluminación interior y exterior de plantas industriales.</li>
+              <li>Mantenimiento y reparación de luminarias industriales.</li>
+              <li>Instalación y mantenimiento de tableros eléctricos, sub-estaciones, transformadores y grupos electrógenos.</li>
+              <li>Montaje, reparación y mantenimiento de motores eléctricos.</li>
+              <li>Automatización de maquinarias y procesos industriales.</li>
+            </ul>
+            <ul class="sv-fotos">
+              <li data-src="../../Resource/images/servicios/servicio-02/ser2a.jpg" data-alt="Mantenimiento de tableros eléctricos, fotografía 1" data-w="1200" data-h="1600" data-foco="center 40%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-02/ser2b.jpg" data-alt="Mantenimiento de tableros eléctricos, fotografía 2" data-w="1200" data-h="1600" data-foco="center 40%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-02/ser2c.jpg" data-alt="Mantenimiento de tableros eléctricos, fotografía 3" data-w="1200" data-h="1600" data-foco="center 40%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-02/ser2d.jpg" data-alt="Mantenimiento de tableros eléctricos, fotografía 4" data-w="1600" data-h="1200" data-foco="center 15%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-02/ser2e.jpg" data-alt="Mantenimiento de tableros eléctricos, fotografía 5" data-w="1200" data-h="1600" data-foco="center 40%"></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="sv-card" id="tableros-automatizacion" data-categorias="automatizacion" data-servicio="Tableros de control y automatización de procesos industriales" data-reveal="sube" data-reveal-delay="160">
+          <div class="sv-card__media">
+            <img src="../../Resource/images/servicios/servicio-04/serv04_d.jpg" alt="Tableros de control y automatización de procesos industriales" width="720" height="960" loading="lazy" decoding="async" style="--foco:center 35%">
+          </div>
+          <div class="sv-card__body">
+            <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-cpu"/></svg>Automatización</span>
+            <h3 class="sv-card__title">Tableros de control y automatización de procesos industriales</h3>
+            <p class="sv-card__text">Diseño, cableado y puesta en marcha de tableros para control industrial.</p>
+            <button type="button" class="sv-card__accion" aria-haspopup="dialog">
+              <span>Ver alcances y galería</span><span class="sv-oculto"> de Tableros de control y automatización de procesos industriales</span>
+              <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
+            </button>
+          </div>
+          <div class="sv-card__detalle" hidden>
+            <ul class="sv-alcances">
+              <li>Diseño e instalación de tableros eléctricos</li>
+              <li>Cableado, montaje y puesta en marcha</li>
+              <li>Automatización y control industrial</li>
+              <li>Mantenimiento y soporte técnico</li>
+            </ul>
+            <ul class="sv-fotos">
+              <li data-src="../../Resource/images/servicios/servicio-04/serv04_a.jpg" data-alt="Tableros de control y automatización industrial, fotografía 1" data-w="720" data-h="960" data-foco="center 35%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-04/serv04_b.jpg" data-alt="Tableros de control y automatización industrial, fotografía 2" data-w="720" data-h="960" data-foco="center 35%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-04/serv04_c.jpg" data-alt="Tableros de control y automatización industrial, fotografía 3" data-w="720" data-h="960" data-foco="center 35%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-04/serv04_d.jpg" data-alt="Tableros de control y automatización industrial, fotografía 4" data-w="720" data-h="960" data-foco="center 35%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-04/serv04_e.jpg" data-alt="Tableros de control y automatización industrial, fotografía 5" data-w="720" data-h="960" data-foco="center 35%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-04/serv04_f.jpg" data-alt="Tableros de control y automatización industrial, fotografía 6" data-w="720" data-h="960" data-foco="center 35%"></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="sv-card" id="acondicionamiento-oficinas" data-categorias="construccion" data-servicio="Acondicionamiento de Oficinas" data-reveal="sube" data-reveal-delay="0">
+          <div class="sv-card__media">
+            <img src="../../Resource/images/servicios/servicio-03/serv03d.jpeg" alt="Acondicionamiento de Oficinas" width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <div class="sv-card__body">
+            <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-edificio"/></svg>Construcción</span>
+            <h3 class="sv-card__title">Acondicionamiento de Oficinas</h3>
+            <p class="sv-card__text">Instalaciones eléctricas, iluminación LED, mobiliario y divisiones de vidrio.</p>
+            <button type="button" class="sv-card__accion" aria-haspopup="dialog">
+              <span>Ver alcances y galería</span><span class="sv-oculto"> de Acondicionamiento de Oficinas</span>
+              <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
+            </button>
+          </div>
+          <div class="sv-card__detalle" hidden>
+            <ul class="sv-alcances">
+              <li>Instalaciones eléctricas</li>
+              <li>Mobiliario y estaciones de trabajo</li>
+              <li>Iluminación LED</li>
+              <li>Recepción y acabados decorativos</li>
+              <li>Divisiones de vidrio</li>
+              <li>Remodelaciones de oficinas</li>
+            </ul>
+            <ul class="sv-fotos">
+              <li data-src="../../Resource/images/servicios/servicio-03/serv03a.jpeg" data-alt="Acondicionamiento de oficinas, fotografía 1" data-w="1600" data-h="1200"></li>
+              <li data-src="../../Resource/images/servicios/servicio-03/serv03b.jpeg" data-alt="Acondicionamiento de oficinas, fotografía 2" data-w="1600" data-h="1200"></li>
+              <li data-src="../../Resource/images/servicios/servicio-03/serv03c.jpeg" data-alt="Acondicionamiento de oficinas, fotografía 3" data-w="1600" data-h="1200"></li>
+              <li data-src="../../Resource/images/servicios/servicio-03/serv03d.jpeg" data-alt="Acondicionamiento de oficinas, fotografía 4" data-w="1600" data-h="1200"></li>
+              <li data-src="../../Resource/images/servicios/servicio-03/serv03e.jpeg" data-alt="Acondicionamiento de oficinas, fotografía 5" data-w="1600" data-h="1200"></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="sv-card" id="camaras-videovigilancia" data-categorias="seguridad" data-servicio="Instalación y mantenimiento de cámaras de videovigilancia" data-reveal="sube" data-reveal-delay="80">
+          <div class="sv-card__media">
+            <img src="../../Resource/images/servicios/servicio-05/serv05_c.jpeg" alt="Instalación y mantenimiento de cámaras de videovigilancia" width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <div class="sv-card__body">
+            <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-escudo"/></svg>Seguridad e INDECI</span>
+            <h3 class="sv-card__title">Instalación y mantenimiento de cámaras de videovigilancia</h3>
+            <p class="sv-card__text">Sistemas para hogar, negocio u oficina: revisión, conexiones y pruebas.</p>
+            <button type="button" class="sv-card__accion" aria-haspopup="dialog">
+              <span>Ver alcances y galería</span><span class="sv-oculto"> de Instalación y mantenimiento de cámaras de videovigilancia</span>
+              <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
+            </button>
+          </div>
+          <div class="sv-card__detalle" hidden>
+            <ul class="sv-alcances">
+              <li>Sistemas de seguridad para tu hogar, negocio u oficina</li>
+              <li>Revisión de cámaras de videovigilancia y equipos de seguridad</li>
+              <li>Verificación de conexiones</li>
+              <li>Pruebas de funcionamiento</li>
+            </ul>
+            <ul class="sv-fotos">
+              <li data-src="../../Resource/images/servicios/servicio-05/serv05_a.jpeg" data-alt="Instalación y mantenimiento de cámaras de videovigilancia, fotografía 1" data-w="1600" data-h="1200"></li>
+              <li data-src="../../Resource/images/servicios/servicio-05/serv05_b.jpeg" data-alt="Instalación y mantenimiento de cámaras de videovigilancia, fotografía 2" data-w="1600" data-h="1200"></li>
+              <li data-src="../../Resource/images/servicios/servicio-05/serv05_c.jpeg" data-alt="Instalación y mantenimiento de cámaras de videovigilancia, fotografía 3" data-w="1600" data-h="1200"></li>
+              <li data-src="../../Resource/images/servicios/servicio-05/serv05_d.jpeg" data-alt="Instalación y mantenimiento de cámaras de videovigilancia, fotografía 4" data-w="1600" data-h="1200"></li>
+              <li data-src="../../Resource/images/servicios/servicio-05/serv05_e.jpeg" data-alt="Instalación y mantenimiento de cámaras de videovigilancia, fotografía 5" data-w="1600" data-h="1200"></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="sv-card" id="observaciones-indeci" data-categorias="seguridad" data-servicio="Levantamiento de Observaciones Técnicas por INDECI" data-reveal="sube" data-reveal-delay="160">
+          <div class="sv-card__media">
+            <img src="../../Resource/images/servicios/servicio-01/serv1c.jpeg" alt="Levantamiento de Observaciones Técnicas por INDECI" width="738" height="1600" loading="lazy" decoding="async" style="--foco:center 28%">
+          </div>
+          <div class="sv-card__body">
+            <span class="sv-badge"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-escudo"/></svg>Seguridad e INDECI</span>
+            <h3 class="sv-card__title">Levantamiento de Observaciones Técnicas por INDECI</h3>
+            <p class="sv-card__text">Apoyo en licencias de funcionamiento, pozos a tierra y certificación industrial.</p>
+            <button type="button" class="sv-card__accion" aria-haspopup="dialog">
+              <span>Ver alcances y galería</span><span class="sv-oculto"> de Levantamiento de Observaciones Técnicas por INDECI</span>
+              <svg class="sv-icon sv-card__flecha" aria-hidden="true" focusable="false"><use href="#sv-i-flecha"/></svg>
+            </button>
+          </div>
+          <div class="sv-card__detalle" hidden>
+            <ul class="sv-alcances">
+              <li>Apoyo en trámite documentario para licencia de funcionamiento para negocios.</li>
+              <li>Ejecución de Pozo a tierra</li>
+              <li>Mantenimiento y certificación industrial</li>
+            </ul>
+            <ul class="sv-fotos">
+              <li data-src="../../Resource/images/servicios/servicio-01/serv1a.jpeg" data-alt="Levantamiento de observaciones técnicas por INDECI, fotografía 1" data-w="900" data-h="1600" data-foco="center 30%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-01/serv1b.jpeg" data-alt="Levantamiento de observaciones técnicas por INDECI, fotografía 2" data-w="738" data-h="1600" data-foco="center 30%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-01/serv1c.jpeg" data-alt="Levantamiento de observaciones técnicas por INDECI, fotografía 3" data-w="738" data-h="1600" data-foco="center 30%"></li>
+              <li data-src="../../Resource/images/servicios/servicio-01/serv1d.jpeg" data-alt="Levantamiento de observaciones técnicas por INDECI, fotografía 4" data-w="900" data-h="1600" data-foco="center 30%"></li>
+            </ul>
+          </div>
+        </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Panel lateral con alcances y galería (se rellena desde servicios.js) -->
+        <dialog class="sv-drawer" aria-labelledby="sv-drawer-titulo">
+            <header class="sv-drawer__cab">
+                <div>
+                    <p class="sv-drawer__cat"></p>
+                    <h2 class="sv-drawer__titulo" id="sv-drawer-titulo"></h2>
+                </div>
+                <button type="button" class="sv-drawer__cerrar" aria-label="Cerrar detalle del servicio" autofocus><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-cerrar"/></svg></button>
+            </header>
+            <div class="sv-drawer__cuerpo">
+                <div class="sv-mini" aria-roledescription="carrusel" aria-label="Fotos del servicio">
+                    <div class="sv-mini__fotos"></div>
+                    <p class="sv-mini__contador"></p>
+                    <button type="button" class="sv-mini__flecha sv-mini__flecha--prev" aria-label="Foto anterior"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-izq"/></svg></button>
+                    <button type="button" class="sv-mini__flecha sv-mini__flecha--next" aria-label="Foto siguiente"><svg class="sv-icon" aria-hidden="true" focusable="false"><use href="#sv-i-der"/></svg></button>
+                </div>
+                <h3 class="sv-drawer__sub">Alcances del servicio</h3>
+                <ul class="sv-drawer__lista"></ul>
+            </div>
+            <footer class="sv-drawer__pie">
+                <a class="btn-primary sv-drawer__cta" href="https://wa.me/51951710212" target="_blank" rel="noopener noreferrer"><svg class="sv-icon sv-icon--lleno" width="20" height="20" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#sv-i-wsp"/></svg><span>Cotizar este servicio</span></a>
+                <a class="sv-drawer__alt" href="home.html#contacto">O escríbenos por el formulario</a>
+            </footer>
+        </dialog>
+
+        <section class="cta-section container" data-reveal="sube">
+            <!-- Animación agregada a la tarjeta CTA -->
+            <div class="cta-card">
+                <div class="cta-copy">
+                    <h2>¿Tienes un proyecto en mente?</h2>
+                    <p>Nuestro equipo de expertos está listo para asesorarte sin compromiso.</p>
+                </div>
+                <a href="home.html#contacto" class="btn-primary">Hablemos de tu proyecto</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="footer-col footer-brand">
+                <h3>CONSTRU<span class="text-red">ELECTRISEG</span></h3>
+                <p>Soluciones integrales de ingeniería, electricidad y construcción con los más altos estándares de calidad y seguridad.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Empresa</h4>
+                <a href="home.html">Home</a>
+                <a href="home.html#Quienes">Quiénes Somos</a>
+            </div>
+            <div class="footer-col">
+                <h4>Servicios</h4>
+                <a href="servicios.html">Construcción Civil</a>
+                <a href="servicios.html">Ingeniería Eléctrica</a>
+                <a href="servicios.html">Seguridad y Telecom.</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>Psj Bellavista # 105 lot. Los incas cajamarca</p>
+                <p>construelectriseg.eirl01@gmail.com</p>
+                <p>+51 951 710 212</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ConstruElectriseg. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/51951710212" class="wsp-btn" id="wsp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contacto por WhatsApp">
+        <svg viewBox="0 0 448 512" width="28" height="28" fill="currentColor">
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+    </a>
+
+    <script src="../js/navbar.js"></script>
+    <script src="../js/wspbtn.js"></script>
+    <script src="../js/servicios.js"></script> 
+    <script src="../js/scroll-reveal.js"></script>
+</body>
+</html>
