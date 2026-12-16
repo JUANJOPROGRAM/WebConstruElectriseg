@@ -37,10 +37,10 @@ description: Sistema visual para presentar servicios, evidencia de obra y contac
 ## Temporada navideña
 
 - Del 1 de diciembre al 7 de enero, ambos incluidos y todos los años, según la fecha en America/Lima. `?navidad=1` la fuerza y `?navidad=0` la quita, para previsualizar.
-- `js/navidad.js` va con `defer` en todas las páginas; fuera de temporada no carga ni crea nada. En temporada añade `es-navidad` a `<html>`, carga `css/navidad.css` y dibuja los adornos en SVG y canvas propios, sin tocar el flujo ni recibir clics.
-- Guirnalda de pino bajo la barra, con bombillas que se encienden con suavidad y esferas con balanceo mínimo; nieve en un canvas fijo (más tenue en el centro, bajo la barra y el botón de WhatsApp); nieve acumulada y pinos sobre el footer; esferas en la esquina de la foto de Inicio.
+- `js/navidad.js` va con `defer` en todas las páginas; fuera de temporada no carga ni crea nada. En temporada añade `es-navidad` a `<html>`, carga `css/navidad.css` y, tras `load`, crea unos pocos contenedores. Nada recibe clics ni empuja el contenido.
+- Los adornos son imágenes WebP estáticas de `Resource/images/navidad/` (se generan con `node herramientas/navidad-imagenes.mjs`) y solo se piden en temporada: guirnalda de pino bajo la barra (4 arcos con bombillas fijas y lazo con esfera en cada unión; un arco distinto por tramo de ancho para no deformarlo), pinos asentados en el borde superior del footer y una ramita con tres esferas en la esquina de la foto de Inicio. No hay luces parpadeantes ni balanceos.
+- Lo único que se mueve es la nieve: 16 copos sueltos en escritorio y 8 en móvil (casi blancos con sombra azul hielo) que caen despacio con vaivén, con animaciones CSS de transform y por debajo de la barra, del botón de WhatsApp y de los paneles. El botón «Pausar nieve» del footer la detiene y se recuerda en `localStorage`; con movimiento reducido no hay nieve; al imprimir se ocultan los adornos.
 - Colores: verde pino `#1f6b45`, dorado `#d9a441`, granate `#a3212f` y azul hielo `#9fc0de`. El rojo `#ff0015` sigue siendo solo de la marca.
-- El botón «Pausar nieve y luces» del footer detiene el movimiento y se recuerda en `localStorage`. Con movimiento reducido no hay nieve y las luces quedan fijas; al imprimir se ocultan los adornos.
 
 ## Contenido que se conserva
 

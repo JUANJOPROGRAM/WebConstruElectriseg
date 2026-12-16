@@ -16,7 +16,9 @@
     var DT_MAX = 0.05;              // límite del paso de tiempo (s)
     var APARICION = 0.9;            // duración de la aparición (s)
     var VEL_REF = 600;              // px/s que equivalen a velocidad 1
-    var DPR_MAX = 2, DPR_AUTO = 1.5;
+    var DPR_MAX = 1.5, DPR_AUTO = 1.25; // son manchas suaves: más resolución no se nota y cuesta
+    // Tiempo mínimo entre fotogramas (ms): ~60 por segundo siguiendo al cursor, ~30 si los halos van solos
+    var PASO_CURSOR = 15, PASO_SOLO = 31;
     // Modo automático (táctil o pantalla pequeña): alcance y cercanía al botón menores
     var R_MAX_AUTO = 230;
     var DIST_AUTO_CERCA = 70, DIST_AUTO_LEJOS = 210;
@@ -196,6 +198,7 @@
 
     function cuadro(ahora) {
         rafId = requestAnimationFrame(cuadro);
+        if (ultimo && ahora - ultimo < (ptrDentro && !auto ? PASO_CURSOR : PASO_SOLO)) return;
         var dt = ultimo ? (ahora - ultimo) / 1000 : 0.016;
         ultimo = ahora;
         if (dt > DT_MAX) dt = DT_MAX;
