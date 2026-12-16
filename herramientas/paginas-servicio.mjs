@@ -233,6 +233,8 @@ ${extras.map((f, i) => `                        <li><a href="#fotos" aria-label=
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Fundido entre páginas: va aquí y no en la hoja de estilos porque el navegador lo decide antes de que esta llegue -->
+    <style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
     <title>${esc(s.titulo)}</title>
     <link rel="canonical" href="${url}">
     <link rel="icon" href="../../../Resource/images/logo/icono.svg" type="image/svg+xml">

@@ -28,7 +28,7 @@ description: Sistema visual para presentar servicios, evidencia de obra y contac
 
 ## Interacción y movimiento
 
-- En Inicio, titular, descripción y CTA se revelan al cargar con un único stagger vertical; la foto principal entra con un wipe horizontal. Entre páginas hay un fundido: la nueva aparece sobre la vieja (~520 ms, con un desenfoque de 6px que se disipa) sin destello ni desplazamiento, y la barra superior queda quieta con su propio `view-transition-name`. Sin View Transitions entre documentos, el contenido entra con un fundido corto de solo CSS. Con `prefers-reduced-motion` no hay transición.
+- En Inicio, titular, descripción y CTA se revelan al cargar con un único stagger vertical; la foto principal entra con un wipe horizontal. Entre páginas hay un fundido (la regla `@view-transition` va en el `<head>` de cada página, porque el navegador la consulta antes de que llegue la hoja de estilos): la nueva aparece sobre la vieja (~520 ms, con un desenfoque de 6px que se disipa) sin destello ni desplazamiento, y la barra superior queda quieta con su propio `view-transition-name`. Sin View Transitions entre documentos, el contenido entra con un fundido corto de solo CSS. Con `prefers-reduced-motion` no hay transición.
 - El menú hamburguesa anuncia su estado, cierra al elegir un enlace o pulsar Escape, y conserva el foco visible.
 - Los carruseles de Servicios avanzan solos y se detienen con hover, foco, pestaña oculta o movimiento reducido; el principal tiene además botón de pausa. Los controles conservan nombres accesibles y contador.
 - El contenido entra al desplazarse con un movimiento corto; `prefers-reduced-motion` elimina el desplazamiento y deja todo visible.
