@@ -16,6 +16,7 @@
   const DURACION_FLIP = 500;
   const ZONA_SUPERIOR = 196;    // franja fija (76 px) más el hueco que deja ver el botón entero al deshacerse
   const MARGEN_PASTILLA = 110;  // hueco inferior que ocupa la pastilla en reposo
+  const HOLGURA = 24;           // al volver a cruzar un límite se exige este margen, para que el viaje no se repita en el borde
   const DUR = 820;              // viaje de granos completo
   const DUR_GIRO = 640;         // tramo nuevo cuando el viaje se interrumpe
   const BARRIDO = 220;          // los granos se sueltan de izquierda a derecha en este tiempo
@@ -40,17 +41,26 @@
   ocultarPastilla();
   document.body.append(pastilla);
 
-  let portadaVisible = true;
-  let bandaVisible = false;
-  let informados = 0;
   let estado = null;            // estado hacia el que va (o en el que está) el botón
   let pendiente = 0;
   let seguro = 0;               // temporizador de seguridad: si un viaje no termina, todo se asienta
 
-  // Con la banda fuera de la vista, un salto largo (Fin, Inicio) puede no cruzar el observador: su posición se mide al decidir
-  const bandaYaPasada = () => botonBanda.getBoundingClientRect().top < 0;
-  const objetivo = () => (portadaVisible ? 'portada' : bandaVisible || bandaYaPasada() ? 'banda' : 'lectura');
+  // La posición se mide al decidir. El botón de la portada «sale» al subir sobre la zona superior (aún se ve entero);
+  // el de la banda «entra» al verse sobre la pastilla y ya no sale por arriba
+  function objetivo() {
+    const alto = window.innerHeight;
+    const portada = botonPortada.getBoundingClientRect();
+    const margen = estado === 'lectura' ? HOLGURA : 0;
+    if (portada.bottom >= ZONA_SUPERIOR + margen && portada.top <= alto - margen) return 'portada';
+    const limite = alto - MARGEN_PASTILLA + (estado === 'banda' ? HOLGURA : 0);
+    return botonBanda.getBoundingClientRect().top <= limite ? 'banda' : 'lectura';
+  }
   const elDe = e => (e === 'portada' ? botonPortada : e === 'banda' ? botonBanda : pastilla);
+
+  // Solo se ve un botón a la vez: mientras la pastilla acompaña la lectura, los dos de la página se ocultan en su sitio
+  function ausentar(...botones) {
+    [botonPortada, botonBanda].forEach(b => b.classList.toggle('is-ausente', botones.includes(b)));
+  }
 
   // Quita la pastilla sin fundido: el botón real aparece en el mismo cuadro
   function apagar() {
@@ -149,7 +159,10 @@
         const origenBoton = elDe(desde);
         const origen = posicionActual || origenBoton.getBoundingClientRect();
         marcarViaje(posicionActual ? null : origenBoton);
-        volar(origen, null, () => marcarViaje());
+        volar(origen, null, () => {
+          marcarViaje();
+          ausentar(botonPortada, botonBanda);
+        });
         return;
       }
 
@@ -422,8 +435,13 @@
     granos.cancelar();
     flip.cancelar();
     estado = nuevo;
-    if (nuevo === 'lectura') encender();
-    else apagar();
+    if (nuevo === 'lectura') {
+      ausentar(botonPortada, botonBanda);
+      encender();
+    } else {
+      ausentar();
+      apagar();
+    }
   }
 
   function ir(nuevo) {
@@ -431,14 +449,17 @@
     estado = nuevo;
     const hayViaje = (desde === 'lectura') !== (nuevo === 'lectura');
     if (movimientoReducido.matches || !hayViaje) { asentar(nuevo); return; }
+    // El botón que no participa en el viaje sigue oculto; el que sí, lo gestiona la animación
+    const enViaje = elDe(nuevo === 'lectura' ? desde : nuevo);
+    ausentar(enViaje === botonPortada ? botonBanda : botonPortada);
     (granos.crearLienzo() ? granos : flip).ir(desde, nuevo);
     clearTimeout(seguro);
     seguro = setTimeout(() => asentar(estado), DUR + 400);
   }
 
-  // Se evalúa una vez por cuadro, cuando los dos observadores ya informaron
+  // Se evalúa como mucho una vez por cuadro
   function evaluar() {
-    if (informados < 2 || pendiente) return;
+    if (pendiente) return;
     pendiente = requestAnimationFrame(() => {
       pendiente = 0;
       const nuevo = objetivo();
@@ -447,18 +468,10 @@
     });
   }
 
-  const observar = (el, margen, alCambiar) => {
-    let primero = true;
-    new IntersectionObserver(entradas => {
-      alCambiar(entradas[entradas.length - 1]);
-      if (primero) { primero = false; informados += 1; }
-      evaluar();
-    }, { rootMargin: margen }).observe(el);
-  };
-
-  // El botón de la portada «sale» al subir sobre la zona superior (aún se ve entero); el de la banda «entra» al verse sobre la pastilla
-  observar(botonPortada, `-${ZONA_SUPERIOR}px 0px 0px 0px`, e => { portadaVisible = e.isIntersecting; });
-  observar(botonBanda, `0px 0px -${MARGEN_PASTILLA}px 0px`, e => { bandaVisible = e.isIntersecting; });
+  // Los observadores avisan si un botón entra o sale sin que haya desplazamiento (y al cargar)
+  const observador = new IntersectionObserver(evaluar);
+  observador.observe(botonPortada);
+  observador.observe(botonBanda);
   window.addEventListener('scroll', evaluar, { passive: true });
 
   // Al cambiar el ancho de la ventana las medidas del viaje dejan de valer: se asienta sin vuelo
