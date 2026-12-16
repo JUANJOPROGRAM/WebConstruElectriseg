@@ -1820,6 +1820,13 @@ img.sv-img-fallo {
 }
 
 /* En un traslado, el botón que sale o llega se oculta mientras viajan los granos */
+/* Con la pastilla a la vista, el botón de la página no se repite; con el teclado sí se muestra al enfocarlo */
+.btn-primary.sv-p-cta.is-ausente:not(:focus-visible) {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: none;
+}
+
 .btn-primary.sv-p-cta.is-viaje {
   visibility: hidden;
   transition: none;
