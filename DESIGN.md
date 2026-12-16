@@ -28,11 +28,19 @@ description: Sistema visual para presentar servicios, evidencia de obra y contac
 
 ## Interacción y movimiento
 
-- En Inicio, titular, descripción y CTA se revelan al cargar con un único stagger vertical; la foto principal entra con un wipe horizontal. Las páginas usan una transición horizontal breve entre documentos donde View Transitions está disponible.
+- En Inicio, titular, descripción y CTA se revelan al cargar con un único stagger vertical; la foto principal entra con un wipe horizontal. Entre páginas hay un fundido: la nueva aparece sobre la vieja (~520 ms, con un desenfoque de 6px que se disipa) sin destello ni desplazamiento, y la barra superior queda quieta con su propio `view-transition-name`. Sin View Transitions entre documentos, el contenido entra con un fundido corto de solo CSS. Con `prefers-reduced-motion` no hay transición.
 - El menú hamburguesa anuncia su estado, cierra al elegir un enlace o pulsar Escape, y conserva el foco visible.
 - Los carruseles de Servicios avanzan solos y se detienen con hover, foco, pestaña oculta o movimiento reducido; el principal tiene además botón de pausa. Los controles conservan nombres accesibles y contador.
 - El contenido entra al desplazarse con un movimiento corto; `prefers-reduced-motion` elimina el desplazamiento y deja todo visible.
 - Los filtros del catálogo muestran solo la categoría elegida y anuncian cuántos servicios quedan. No se publican fichas pendientes.
+
+## Temporada navideña
+
+- Del 1 de diciembre al 7 de enero, ambos incluidos y todos los años, según la fecha en America/Lima. `?navidad=1` la fuerza y `?navidad=0` la quita, para previsualizar.
+- `js/navidad.js` va con `defer` en todas las páginas; fuera de temporada no carga ni crea nada. En temporada añade `es-navidad` a `<html>`, carga `css/navidad.css` y dibuja los adornos en SVG y canvas propios, sin tocar el flujo ni recibir clics.
+- Guirnalda de pino bajo la barra, con bombillas que se encienden con suavidad y esferas con balanceo mínimo; nieve en un canvas fijo (más tenue en el centro, bajo la barra y el botón de WhatsApp); nieve acumulada y pinos sobre el footer; esferas en la esquina de la foto de Inicio.
+- Colores: verde pino `#1f6b45`, dorado `#d9a441`, granate `#a3212f` y azul hielo `#9fc0de`. El rojo `#ff0015` sigue siendo solo de la marca.
+- El botón «Pausar nieve y luces» del footer detiene el movimiento y se recuerda en `localStorage`. Con movimiento reducido no hay nieve y las luces quedan fijas; al imprimir se ocultan los adornos.
 
 ## Contenido que se conserva
 

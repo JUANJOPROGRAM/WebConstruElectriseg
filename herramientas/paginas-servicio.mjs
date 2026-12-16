@@ -294,6 +294,7 @@ ${pie}
     <script src="../../js/navbar.js"></script>
     <script src="../../js/scroll-reveal.js"></script>
     <script src="../../js/cotizar-flotante.js" defer></script>
+    <script src="../../js/navidad.js" defer></script>
 </body>
 </html>
 `;
