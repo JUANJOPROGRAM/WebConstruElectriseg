@@ -39,7 +39,7 @@
 
     var canvas = null, ctx = null, ro = null, io = null;
     var ancho = 0, alto = 0, dpr = 1;
-    var visible = true, rafId = 0, ultimo = 0, tiempo = 0, aparicion = 0;
+    var visible = true, rafId = 0, esperaId = 0, ultimo = 0, tiempo = 0, aparicion = 0;
     var auto = false;               // sin cursor: los halos se mueven solos
     var alcance = R_MAX;
 
@@ -196,9 +196,17 @@
         dibujar(0, 1, 0, [0.2, 0.4, 0.6, 0.8]);
     }
 
+    // Entre fotogramas espera con un temporizador: así el navegador descansa de verdad y no solo deja de dibujar
+    function programar() {
+        esperaId = setTimeout(function () {
+            esperaId = 0;
+            rafId = requestAnimationFrame(cuadro);
+        }, (ptrDentro && !auto ? PASO_CURSOR : PASO_SOLO) - 8);
+    }
+
     function cuadro(ahora) {
-        rafId = requestAnimationFrame(cuadro);
-        if (ultimo && ahora - ultimo < (ptrDentro && !auto ? PASO_CURSOR : PASO_SOLO)) return;
+        rafId = 0;
+        programar();
         var dt = ultimo ? (ahora - ultimo) / 1000 : 0.016;
         ultimo = ahora;
         if (dt > DT_MAX) dt = DT_MAX;
@@ -254,12 +262,13 @@
 
     function actualizarBucle() {
         var debeCorrer = !!canvas && !mqReducido.matches && visible && !document.hidden;
-        if (debeCorrer && !rafId) {
+        if (debeCorrer && !rafId && !esperaId) {
             ultimo = 0; // sin saltos al reanudar
             rafId = requestAnimationFrame(cuadro);
-        } else if (!debeCorrer && rafId) {
+        } else if (!debeCorrer) {
             cancelAnimationFrame(rafId);
-            rafId = 0;
+            clearTimeout(esperaId);
+            rafId = esperaId = 0;
         }
     }
 
