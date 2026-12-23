@@ -36,3 +36,14 @@ document.addEventListener('keydown', event => {
         hamburger.focus();
     }
 });
+
+// La barra solo lleva nombre de transición mientras se cambia de página: con él puesto, el navegador
+// aísla su contenido y los vidrios (el de la barra y el del menú móvil) dejan de desenfocar lo de detrás.
+const barraLista = () => document.documentElement.classList.add('barra-lista');
+window.addEventListener('pageswap', () => document.documentElement.classList.remove('barra-lista'));
+window.addEventListener('pagereveal', event => {
+    if (event.viewTransition) event.viewTransition.finished.finally(barraLista);
+    else barraLista();
+});
+// Por si la página se mostró antes de cargar este archivo, o el navegador no tiene estos avisos
+setTimeout(barraLista, 900);
