@@ -862,6 +862,59 @@ html.sv-sin-scroll .wsp-btn {
   outline-offset: 3px;
 }
 
+/* Si la última tarjeta visible queda sola en su fila (3 o 2 columnas), ocupa todo el ancho en horizontal */
+@media (min-width: 1101px) {
+  .sv-grid > .sv-card:nth-child(3n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .sv-grid > .sv-card:nth-child(3n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) .sv-card__media {
+    flex: 0 0 calc((200% - 24px) / 3);
+    aspect-ratio: 21 / 9;
+    border-radius: 19px 0 0 19px;
+  }
+
+  .sv-grid > .sv-card:nth-child(3n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) .sv-card__body {
+    justify-content: center;
+    padding: 28px;
+  }
+
+  .sv-grid > .sv-card:nth-child(3n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) :is(.sv-card__title, .sv-card__text) {
+    min-height: 0;
+  }
+
+  .sv-grid > .sv-card:nth-child(3n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) .sv-card__acciones {
+    margin-top: 8px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .sv-grid > .sv-card:nth-child(2n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .sv-grid > .sv-card:nth-child(2n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) .sv-card__media {
+    flex: 0 0 calc(50% - 12px);
+    aspect-ratio: 16 / 10;
+    border-radius: 19px 0 0 19px;
+  }
+
+  .sv-grid > .sv-card:nth-child(2n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) .sv-card__body {
+    justify-content: center;
+    padding: 28px;
+  }
+
+  .sv-grid > .sv-card:nth-child(2n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) :is(.sv-card__title, .sv-card__text) {
+    min-height: 0;
+  }
+
+  .sv-grid > .sv-card:nth-child(2n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) .sv-card__acciones {
+    margin-top: 8px;
+  }
+}
+
 .sv-card__detalle {
   margin: 0;
   padding: 0 22px 22px;

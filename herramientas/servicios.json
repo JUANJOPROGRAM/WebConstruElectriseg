@@ -53,7 +53,7 @@
       {"h2": "La ventaja de resolver todo junto", "parrafos": ["Cuando la parte eléctrica se planifica junto con el mobiliario, los tomacorrientes quedan donde está cada escritorio y se evitan extensiones por el suelo.", "Las divisiones de vidrio separan ambientes y dejan pasar la luz. La iluminación LED consume menos que la tradicional y ayuda a trabajar con comodidad."]}
     ],
     "cotizar": ["El área aproximada del local o un plano, si lo tienes.", "Cuántas personas trabajarán ahí.", "Qué ambientes necesitas: recepción, reuniones, oficinas cerradas.", "Fotos del espacio tal como está hoy."],
-    "relacionados": ["redes-electricas", "camaras-videovigilancia"]
+    "relacionados": ["mantenimiento-pintura", "redes-electricas"]
   },
   {
     "slug": "camaras-videovigilancia",
@@ -83,5 +83,19 @@
     ],
     "cotizar": ["Una foto del acta o informe con las observaciones.", "La fecha límite para presentar la corrección.", "Qué tipo de negocio es y el área aproximada.", "Fotos de los puntos observados."],
     "relacionados": ["mantenimiento-tableros", "camaras-videovigilancia"]
+  },
+  {
+    "slug": "mantenimiento-pintura",
+    "titulo": "Servicio de mantenimiento y pintura en Cajamarca",
+    "corto": "Mantenimiento y pintura",
+    "descripcion": "Mantenimiento y pintura en Cajamarca para comercios, industrias, oficinas y viviendas: resanado, empastado, paredes y techos. Cotiza por WhatsApp.",
+    "entrada": "Renovamos locales comerciales, instalaciones industriales, oficinas y viviendas, cuidando cada detalle: desde retirar la pintura deteriorada hasta la limpieza final.",
+    "alcances": ["Retiro de pintura deteriorada", "Resanado y preparación de superficies", "Lijado y empastado", "Pintura de paredes y techos", "Renovación de ambientes interiores y exteriores", "Limpieza y acabados finales"],
+    "secciones": [
+      {"h2": "Cuándo conviene renovar la pintura", "parrafos": ["La pintura no solo cambia cómo se ve un ambiente: también cubre y protege la superficie. Estas señales indican que ya toca renovarla."], "lista": ["La pintura se levanta, se descascara o deja polvo al tocarla.", "Hay grietas, huecos o manchas en paredes y techos.", "Vas a abrir, mudarte o entregar un local.", "Quieres renovar el aspecto de un ambiente interior o de una fachada."], "nota": "Si la mancha viene de una filtración, conviene corregirla antes de pintar; de lo contrario, volverá a aparecer."},
+      {"h2": "Un buen acabado empieza antes de pintar", "parrafos": ["Si se pinta sobre una capa suelta, la nueva se desprende con ella. Por eso primero se retira la pintura deteriorada, se resanan los daños y se empasta y lija hasta dejar la superficie pareja.", "Después se pintan paredes y techos, y al terminar se limpia el ambiente para que puedas volver a usarlo."]}
+    ],
+    "cotizar": ["Qué tipo de espacio es: comercio, industria, oficina o vivienda.", "Las medidas aproximadas de las paredes y techos.", "Si es interior, exterior o ambos, y los colores que prefieres.", "Fotos del estado actual, sobre todo de grietas, manchas o pintura suelta."],
+    "relacionados": ["acondicionamiento-oficinas", "observaciones-indeci"]
   }
 ]

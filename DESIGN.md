@@ -44,4 +44,4 @@ description: Sistema visual para presentar servicios, evidencia de obra y contac
 
 ## Contenido que se conserva
 
-Se mantienen el logotipo, textos publicados, rutas, mapa, dirección, correo, teléfono, formulario y conexión EmailJS, enlaces de contacto, fotos de `Resource/images`, seis especialidades completas y la información legal del footer. No se inventan servicios ni datos comerciales.
+Se mantienen el logotipo, textos publicados, rutas, mapa, dirección, correo, teléfono, formulario y conexión EmailJS, enlaces de contacto, fotos de `Resource/images`, siete especialidades completas y la información legal del footer. No se inventan servicios ni datos comerciales.
