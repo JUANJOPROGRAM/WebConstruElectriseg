@@ -90,7 +90,7 @@ const pie = `    <footer class="footer">
 // El icono de aviso (sv-i-info) no existe en servicios.html: se dibuja aquí con el mismo trazo.
 const simboloInfo = '<symbol id="sv-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></symbol>';
 const sprite = ids => {
-  const simbolos = [...new Set(['sv-i-flecha', 'sv-i-check', 'sv-i-wsp', ...ids])]
+  const simbolos = [...new Set(['sv-i-flecha', 'sv-i-check', 'sv-i-wsp', 'sv-i-izq', 'sv-i-der', 'sv-i-cerrar', ...ids])]
     .map(id => catalogo.match(new RegExp(`<symbol id="${id}"[\\s\\S]*?</symbol>`))[0]);
   simbolos.push(simboloInfo);
   return `        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -156,7 +156,7 @@ function pagina(s, indice) {
             <div class="container" data-reveal="sube">
                 <h2 class="sv-p-h2" id="sv-p-galeria">Fotografías de trabajos</h2>
                 <ul class="sv-p-mosaico sv-p-mosaico--n${t.fotos.length}">
-${t.fotos.map((f, i) => `                    <li><img src="${esc(f.src)}" alt="${esc(`${s.corto}: fotografía ${i + 1} de trabajos de ConstruElectriseg`)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"${f.foco ? ` style="--foco:${esc(f.foco)}"` : ''}></li>`).join('\n')}
+${t.fotos.map((f, i) => `                    <li><a class="sv-p-foto" href="${esc(f.src)}" aria-haspopup="dialog" aria-label="Ampliar fotografía ${i + 1} de ${t.fotos.length}"><img src="${esc(f.src)}" alt="${esc(`${s.corto}: fotografía ${i + 1} de trabajos de ConstruElectriseg`)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"${f.foco ? ` style="--foco:${esc(f.foco)}"` : ''}></a></li>`).join('\n')}
                 </ul>
             </div>
         </section>`;
@@ -296,6 +296,7 @@ ${pie}
     <script src="../../js/navbar.js"></script>
     <script src="../../js/scroll-reveal.js"></script>
     <script src="../../js/cotizar-flotante.js" defer></script>
+    <script src="../../js/galeria.js" defer></script>
     <script src="../../js/navidad.js" defer></script>
 </body>
 </html>

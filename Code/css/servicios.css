@@ -1301,6 +1301,18 @@ html.sv-sin-scroll .wsp-btn {
   }
 }
 
+/* En los visores de fotos la regla anterior no vale: cerrar arriba y flechas abajo */
+@media (max-width: 760px) {
+  .sv-lightbox .sv-lightbox__cerrar {
+    top: 16px;
+  }
+
+  .sv-lightbox .sv-lightbox__prev,
+  .sv-lightbox .sv-lightbox__next {
+    top: auto;
+  }
+}
+
 /* Enlaces directos: la navbar fija no debe tapar la tarjeta */
 .sv-card {
   scroll-margin-top: 108px;
@@ -1721,7 +1733,37 @@ img.sv-img-fallo {
   transition: scale 350ms var(--ease-in-out), box-shadow 350ms var(--ease-in-out), z-index 0s 350ms;
 }
 
+/* Cada foto es un enlace que abre el visor (galeria.js) */
+.sv-p-foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  cursor: zoom-in;
+}
+
+/* El recuadro va dentro de la celda: por fuera lo recortaría su overflow */
+.sv-p-seccion .sv-p-foto:focus-visible {
+  outline: none;
+}
+
+.sv-p-foto:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--blue);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px #fff;
+  pointer-events: none;
+}
+
+/* Mientras su foto vuela o está abierta, el hueco queda vacío */
+.sv-p-mosaico li.is-vuelo {
+  visibility: hidden;
+}
+
 .sv-p-mosaico img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1749,6 +1791,41 @@ img.sv-img-fallo {
     box-shadow: 0 30px 54px -14px rgba(18, 26, 34, .42), 0 8px 22px rgba(18, 26, 34, .16);
     transition: scale 450ms var(--ease-out), box-shadow 450ms var(--ease-out), z-index 0s;
   }
+}
+
+/* Visor con volteo: traslado y escala en .sv-visor__vuelo, giro en .sv-visor__hoja. La hoja no puede
+   llevar clip-path, overflow ni opacity: aplanarían las dos caras. */
+.sv-visor {
+  touch-action: pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.sv-visor__vuelo {
+  position: relative;
+  transform-origin: 0 0;
+  perspective: 1600px;
+}
+
+.sv-visor__hoja {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.sv-visor__cara {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.sv-visor__cara--dorso {
+  transform: rotateY(180deg);
 }
 
 /* Qué enviarnos para cotizar: banda carbón */

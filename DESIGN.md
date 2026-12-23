@@ -32,6 +32,7 @@ description: Sistema visual para presentar servicios, evidencia de obra y contac
 - El menú hamburguesa anuncia su estado, cierra al elegir un enlace o pulsar Escape, y conserva el foco visible.
 - Los carruseles de Servicios avanzan solos y se detienen con hover, foco, pestaña oculta o movimiento reducido; el principal tiene además botón de pausa. Los controles conservan nombres accesibles y contador.
 - El contenido entra al desplazarse con un movimiento corto; `prefers-reduced-motion` elimina el desplazamiento y deja todo visible.
+- En las páginas de servicio, cada foto de «Fotografías de trabajos» abre un visor: la miniatura se levanta, crece al centro y se voltea (750 ms; 550 ms al volver a su hueco) hasta mostrar la foto completa, sin recorte ni deformación. Dentro se pasa con flechas, teclado o el dedo; con `prefers-reduced-motion` solo hay un fundido.
 - Los filtros del catálogo muestran solo la categoría elegida y anuncian cuántos servicios quedan. No se publican fichas pendientes.
 
 ## Temporada navideña
