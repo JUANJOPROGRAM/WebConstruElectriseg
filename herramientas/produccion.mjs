@@ -34,10 +34,10 @@ for (const d of ['css', 'js']) {
     copiar(`Code/${d}/${f}`, `${d}/${f}`, t => enlaces(t).replace('servicio/${tarjeta.id}.html', 'servicio/${tarjeta.id}'));
   }
 }
-// Los JPEG que ya tienen un .webp hermano (o «-completa.webp») se quedan en el repositorio y no se publican
+// Los JPEG que ya tienen un .webp hermano (o «-completa.webp», «-limpia.webp») se quedan en el repositorio y no se publican
 cpSync('Resource/images', join(pub, 'imagenes'), {
   recursive: true,
-  filter: origen => !/\.jpe?g$/i.test(origen) || !['.webp', '-completa.webp'].some(fin => existsSync(origen.replace(/\.jpe?g$/i, fin))),
+  filter: origen => !/\.jpe?g$/i.test(origen) || !['.webp', '-completa.webp', '-limpia.webp'].some(fin => existsSync(origen.replace(/\.jpe?g$/i, fin))),
 });
 cpSync('assets/fonts', join(pub, 'fuentes'), { recursive: true });
 
