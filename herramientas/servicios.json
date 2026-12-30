@@ -67,7 +67,7 @@
       {"h2": "Si ya tienes cámaras y fallan", "parrafos": ["Una cámara sin imagen no siempre está dañada. Muchas veces el problema está en un conector, en la fuente de energía o en el equipo que graba.", "Revisamos las cámaras, verificamos las conexiones y hacemos pruebas de funcionamiento para saber qué se puede recuperar y qué conviene cambiar."]}
     ],
     "cotizar": ["Si es para un hogar, un negocio o una oficina.", "Cuántas zonas quieres vigilar.", "Si ya tienes cámaras instaladas y qué falla presentan.", "Fotos de los lugares donde irían."],
-    "relacionados": ["acondicionamiento-oficinas", "observaciones-indeci"]
+    "relacionados": ["cableado-estructurado", "observaciones-indeci"]
   },
   {
     "slug": "observaciones-indeci",
@@ -97,5 +97,19 @@
     ],
     "cotizar": ["Qué tipo de espacio es: comercio, industria, oficina o vivienda.", "Las medidas aproximadas de las paredes y techos.", "Si es interior, exterior o ambos, y los colores que prefieres.", "Fotos del estado actual, sobre todo de grietas, manchas o pintura suelta."],
     "relacionados": ["acondicionamiento-oficinas", "observaciones-indeci"]
+  },
+  {
+    "slug": "cableado-estructurado",
+    "titulo": "Cableado estructurado y redes de datos en Cajamarca",
+    "corto": "Redes de datos y cableado",
+    "descripcion": "Cableado estructurado en Cajamarca: gabinetes, puntos de red RJ45, patch panels, canaletas y rotulado para tu oficina o negocio. Cotiza por WhatsApp.",
+    "entrada": "Instalamos y ordenamos la red que conecta tus equipos: desde el gabinete de comunicaciones hasta el punto de datos y el tomacorriente de cada escritorio.",
+    "alcances": ["Instalación y acondicionamiento de gabinetes (racks)", "Cableado estructurado para redes de datos", "Conexión de switches, patch panels y equipos", "Puntos de datos RJ45", "Canaletas para distribuir y proteger el cableado", "Puntos eléctricos para estaciones de trabajo", "Rotulado y documentación de cada punto de red"],
+    "secciones": [
+      {"h2": "Señales de que tu red necesita orden", "parrafos": ["Una red puede funcionar durante años con cables sueltos, hasta que algo falla y nadie sabe por dónde empezar. Conviene intervenir cuando pasa algo de esto."], "lista": ["La conexión se corta o es inestable en algunos escritorios.", "Hay cables por el suelo o enredados dentro del gabinete.", "Nadie sabe a qué equipo corresponde cada cable.", "Vas a abrir una oficina, mudarte o sumar puestos de trabajo."]},
+      {"h2": "Una red ordenada se repara más rápido", "parrafos": ["En un cableado estructurado, cada punto de la oficina llega a un lugar conocido del patch panel, y desde ahí se conecta al switch. Así, mover un puesto o cambiar un equipo no obliga a rehacer el cableado.", "Por eso rotulamos los puntos y documentamos a dónde va cada uno. Si algo deja de funcionar, se ubica el cable sin desconectar a los demás, y tus comunicaciones siguen operando."]}
+    ],
+    "cotizar": ["Cuántos puntos de red necesitas y en qué ambientes.", "Si ya tienes gabinete, switch o cableado instalado.", "Si también hacen falta tomacorrientes para los escritorios.", "Un plano o las medidas aproximadas, y fotos del lugar."],
+    "relacionados": ["camaras-videovigilancia", "acondicionamiento-oficinas"]
   }
 ]

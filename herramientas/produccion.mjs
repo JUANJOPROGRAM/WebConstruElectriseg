@@ -31,7 +31,7 @@ for (const f of readdirSync('Code/html/servicio')) copiar(`Code/html/servicio/${
 for (const d of ['css', 'js']) {
   mkdirSync(join(pub, d));
   for (const f of readdirSync(`Code/${d}`)) {
-    copiar(`Code/${d}/${f}`, `${d}/${f}`, t => enlaces(t).replace('servicio/${slug}.html', 'servicio/${slug}'));
+    copiar(`Code/${d}/${f}`, `${d}/${f}`, t => enlaces(t).replace('servicio/${tarjeta.id}.html', 'servicio/${tarjeta.id}'));
   }
 }
 // Los JPEG que ya tienen un .webp hermano (o «-completa.webp») se quedan en el repositorio y no se publican

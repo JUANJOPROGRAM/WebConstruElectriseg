@@ -27,11 +27,11 @@ La empresa se presenta como un equipo de profesionales que brinda soluciones de 
 ## Capabilities and Constraints
 
 - Las páginas publicadas son Inicio y Servicios.
-- El catálogo publicado incluye levantamiento de observaciones técnicas por INDECI y apoyo documentario relacionado con licencias de funcionamiento, pozos a tierra, mantenimiento industrial, tableros eléctricos, generadores, automatización, acondicionamiento de oficinas, videovigilancia, redes de distribución de baja y media tensión, y mantenimiento y pintura de instalaciones.
+- El catálogo publicado incluye levantamiento de observaciones técnicas por INDECI y apoyo documentario relacionado con licencias de funcionamiento, pozos a tierra, mantenimiento industrial, tableros eléctricos, generadores, automatización, acondicionamiento de oficinas, videovigilancia, redes de distribución de baja y media tensión, mantenimiento y pintura de instalaciones, y redes de datos con cableado estructurado.
 - La página de inicio incluye un formulario de contacto que envía mensajes mediante EmailJS, además de enlaces de contacto por WhatsApp.
 - Los datos de contacto publicados son: Psj Bellavista # 105, lot. Los Incas, Cajamarca; construelectriseg.eirl01@gmail.com; +51 951 710 212.
 - El usuario confirmó que el contenido publicado actualmente debe servir de referencia para el trabajo futuro.
-- Las tarjetas marcadas como plantilla para servicios 8–10 son contenido de ejemplo y no confirman que esos servicios se ofrezcan.
+- Las tarjetas marcadas como plantilla para servicios 9–10 son contenido de ejemplo y no confirman que esos servicios se ofrezcan.
 - La cobertura geográfica más allá de la oficina indicada no está confirmada.
 - El elemento de posicionamiento que distingue a la empresa de sus competidores permanece sin definir.
 
