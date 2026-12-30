@@ -777,7 +777,7 @@
   function mensajeCotizacion(titulo, resumen, slug) {
     const lineas = ['Hola, ConstruElectriseg. Quisiera cotizar este servicio:', '', `*${titulo}*`, resumen, ''];
     if (slug && location.protocol === 'https:') {
-      const url = new URL(`servicio/${slug}`, location.href);
+      const url = new URL(`servicio/${slug}.html`, location.href);
       url.hash = '';
       url.search = '';
       lineas.push(url.href, '');
@@ -947,7 +947,7 @@
           encodeURIComponent(mensajeCotizacion(titulo, resumen, tarjeta.id));
       }
 
-      if (enlacePagina && tarjeta.id) enlacePagina.href = `servicio/${tarjeta.id}.html`;
+      if (enlacePagina && tarjeta.id) enlacePagina.href = `servicio/${tarjeta.id}`;
 
       if (cuerpo) cuerpo.scrollTop = 0;
       abrirDialogo(dlg);

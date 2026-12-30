@@ -889,6 +889,40 @@ html.sv-sin-scroll .wsp-btn {
   }
 }
 
+/* Si la última fila tiene dos tarjetas, la segunda ocupa el hueco de la tercera */
+@media (min-width: 1101px) {
+  .sv-grid > .sv-card:nth-child(3n + 2 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+
+  .sv-grid > .sv-card:nth-child(3n + 2 of :not([hidden])):nth-last-child(1 of :not([hidden])) .sv-card__media {
+    flex: 0 0 calc(50% - 12px);
+    position: relative;
+    aspect-ratio: auto;
+    border-radius: 19px 0 0 19px;
+  }
+
+  /* Fuera del flujo: la foto se adapta al alto de la fila, no al revés */
+  .sv-grid > .sv-card:nth-child(3n + 2 of :not([hidden])):nth-last-child(1 of :not([hidden])) .sv-card__media img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sv-grid > .sv-card:nth-child(3n + 2 of :not([hidden])):nth-last-child(1 of :not([hidden])) .sv-card__body {
+    justify-content: center;
+    padding: 28px;
+  }
+
+  .sv-grid > .sv-card:nth-child(3n + 2 of :not([hidden])):nth-last-child(1 of :not([hidden])) :is(.sv-card__title, .sv-card__text) {
+    min-height: 0;
+  }
+
+  .sv-grid > .sv-card:nth-child(3n + 2 of :not([hidden])):nth-last-child(1 of :not([hidden])) .sv-card__acciones {
+    margin-top: 8px;
+  }
+}
+
 @media (min-width: 761px) and (max-width: 1100px) {
   .sv-grid > .sv-card:nth-child(2n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
     grid-column: 1 / -1;
