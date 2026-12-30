@@ -1546,6 +1546,30 @@ img.sv-img-fallo {
   object-position: var(--foco, center);
 }
 
+/* Foto vertical: se ve completa y la misma imagen, desenfocada, rellena los costados */
+.sv-p-hero__banda--vertical {
+  position: relative;
+  width: 100%;
+  max-height: clamp(420px, 78svh, 720px);
+  aspect-ratio: 2 / 1;
+  background: #2d3236;
+}
+
+.sv-p-hero__banda--vertical img {
+  position: relative;
+  object-fit: contain;
+  filter: drop-shadow(0 0 26px rgba(0, 0, 0, .38));
+}
+
+.sv-p-hero__banda--vertical .sv-p-hero__fondo {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(26px) brightness(.72) saturate(1.1);
+  transform: scale(1.12); /* esconde el borde transparente que deja el desenfoque */
+}
+
 .sv-p-hero__hoja {
   position: absolute;
   right: clamp(16px, 2.4vw, 32px);
@@ -2199,6 +2223,11 @@ img.sv-img-fallo {
 
   .sv-p-hero__banda {
     aspect-ratio: 4 / 3;
+  }
+
+  .sv-p-hero__banda--vertical {
+    max-height: none;
+    aspect-ratio: 3 / 4;
   }
 
   .sv-p-hero__hoja {
