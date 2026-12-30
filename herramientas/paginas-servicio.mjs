@@ -199,6 +199,11 @@ ${tarjetasOtros}
                     <ul class="sv-p-hero__hoja" aria-label="Más fotografías del servicio">
 ${extras.map((f, i) => `                        <li><a href="#fotos" aria-label="Ver la fotografía ${i + 1} de ${extras.length} en la galería de trabajos"><img src="${esc(f.src)}" alt="" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"${f.foco ? ` style="--foco:${esc(f.foco)}"` : ''}></a></li>`).join('\n')}
                     </ul>` : '';
+  // La banda es muy ancha: una foto vertical (o casi cuadrada) perdería más de la mitad. Esas se muestran
+  // completas, con la misma imagen desenfocada rellenando los costados.
+  const vertical = t.portada.w / t.portada.h < 1.2;
+  const fondo = vertical ? `<img class="sv-p-hero__fondo" src="${esc(t.portada.src)}" alt="" aria-hidden="true" width="${t.portada.w}" height="${t.portada.h}" decoding="async">
+                        ` : '';
   const hero = `        <section class="sv-p-hero" aria-labelledby="sv-p-titulo">
             <div class="container">
                 <div class="sv-p-hero__top">
@@ -219,8 +224,8 @@ ${extras.map((f, i) => `                        <li><a href="#fotos" aria-label=
                     </div>
                 </div>
                 <div class="sv-p-hero__foto">
-                    <figure class="sv-p-hero__banda">
-                        <img src="${esc(t.portada.src)}" alt="${esc(`${s.corto}: trabajo de ConstruElectriseg`)}" width="${t.portada.w}" height="${t.portada.h}" fetchpriority="high" decoding="async"${t.portada.foco ? ` style="--foco:${esc(t.portada.foco)}"` : ''}>
+                    <figure class="sv-p-hero__banda${vertical ? ' sv-p-hero__banda--vertical' : ''}">
+                        ${fondo}<img src="${esc(t.portada.src)}" alt="${esc(`${s.corto}: trabajo de ConstruElectriseg`)}" width="${t.portada.w}" height="${t.portada.h}" fetchpriority="high" decoding="async"${t.portada.foco ? ` style="--foco:${esc(t.portada.foco)}"` : ''}>
                     </figure>${hoja}
                 </div>
             </div>
