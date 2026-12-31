@@ -1,5 +1,6 @@
 // Arma la versión pública del sitio con direcciones limpias: / , /servicios , /servicio/...
 // Uso: node herramientas/produccion.mjs <carpeta-de-salida>   (la rama produccion la publica Cloudflare)
+import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -50,13 +51,23 @@ writeFileSync(join(pub, '_redirects'), `/Code/html/home / 301
 /Resource/images/* /imagenes/:splat 301
 `);
 
-const urls = [`${DOMINIO}/`, `${DOMINIO}/servicios`, ...readdirSync('Code/html/servicio')
-  .filter(f => f.endsWith('.html')).sort().map(f => `${DOMINIO}/servicio/${f.replace(/\.html$/, '')}`)];
-writeFileSync(join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+// Fecha del último cambio de cada página, según el historial de git
+const pagina = (ruta, archivo) => {
+  const fecha = execFileSync('git', ['log', '-1', '--format=%cs', '--', archivo], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  return `  <url><loc>${DOMINIO}${ruta}</loc>${fecha && `<lastmod>${fecha}</lastmod>`}</url>`;
+};
+const mapa = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
+${[
+    pagina('/', 'Code/html/home.html'),
+    pagina('/servicios', 'Code/html/servicios.html'),
+    ...readdirSync('Code/html/servicio').filter(f => f.endsWith('.html')).sort()
+      .map(f => pagina(`/servicio/${f.replace(/\.html$/, '')}`, `Code/html/servicio/${f}`)),
+  ].join('\n')}
 </urlset>
-`);
+`;
+// La copia con otro nombre sirve para reenviarlo a Search Console si sitemap.xml se queda en «No se ha podido obtener»
+for (const nombre of ['sitemap.xml', 'mapa-del-sitio.xml']) writeFileSync(join(pub, nombre), mapa);
 writeFileSync(join(pub, 'robots.txt'), `User-agent: *
 Allow: /
 
