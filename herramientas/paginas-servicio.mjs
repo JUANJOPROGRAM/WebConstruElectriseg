@@ -87,7 +87,7 @@ const pie = `    <footer class="footer">
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2026 ConstruElectriseg. Todos los derechos reservados.</p>
+            <p>© 2026 ConstruElectriseg E.I.R.L. Todos los derechos reservados.</p>
         </div>
     </footer>`;
 
@@ -253,7 +253,7 @@ ${extras.map((f, i) => `                        <li><a href="#fotos" aria-label=
     <meta name="description" content="${esc(s.descripcion)}">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_PE">
-    <meta property="og:site_name" content="ConstruElectriseg">
+    <meta property="og:site_name" content="ConstruElectriseg E.I.R.L.">
     <meta property="og:title" content="${esc(s.titulo)}">
     <meta property="og:description" content="${esc(s.descripcion)}">
     <meta property="og:url" content="${url}">
